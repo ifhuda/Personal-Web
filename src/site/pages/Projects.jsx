@@ -26,7 +26,7 @@ export default function Projects() {
     <div className="page pb-24 pt-14 sm:pt-20">
       <h1 className="type-display text-[clamp(2.2rem,5vw,3.6rem)]">Projects</h1>
       <p className="mt-4 max-w-prose text-fog">
-        Lab builds, client implementations and small tools. Labs are how I test a design before it goes anywhere near production.
+        Lab builds, documented designs and web tools. Labs are where I test a design before it goes anywhere near production.
       </p>
 
       <div role="group" aria-label="Filter by category" className="mt-10 flex flex-wrap gap-2">

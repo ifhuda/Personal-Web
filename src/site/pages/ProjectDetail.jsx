@@ -6,6 +6,9 @@ import { Img, RichText, Tags } from "../components/ui.jsx";
 import Lightbox from "../components/Lightbox.jsx";
 import NotFound from "./NotFound.jsx";
 
+// Literal class names so Tailwind keeps them in the build.
+const STORY_COLS = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" };
+
 export default function ProjectDetail() {
   const { slug } = useParams();
   const { projects } = useContent();
@@ -64,7 +67,7 @@ export default function ProjectDetail() {
         <div className="lg:col-span-8">
           <RichText text={p.description} className="max-w-prose text-[1.0625rem]" />
           {story.length > 0 && (
-            <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
+            <div className={`mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line ${STORY_COLS[story.length]}`}>
               {story.map(([label, t]) => (
                 <section key={label} className="bg-abyss p-5">
                   <h2 className="type-heading text-base text-signal">{label}</h2>

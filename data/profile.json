@@ -2,19 +2,20 @@
   "name": "Ahmad Saiful Huda",
   "title": "Network Security Engineer",
   "headline": "I design and implement secure enterprise networks: FortiGate firewalls, WAF, SD-WAN, and the migrations between them.",
-  "intro": "Network security engineer based in Jakarta. I take projects from implementation plan to handover — firewall and WAF deployments, SD-WAN, and cross-vendor migrations with minimal downtime.",
-  "about": "I graduated in Informatics Engineering from Institut Teknologi Telkom Purwokerto and have worked in network security since 2023: first as a freelance network engineer and, since February 2025, in a full-time network security engineering role.\n\nMy work covers enterprise and government environments — firewall and web application firewall deployments, SD-WAN, network segmentation and migrations, including Palo Alto to FortiGate and Sophos to Fortinet. I write the implementation plan, install and configure the devices, validate security and performance, and stay on for post-implementation support.\n\nOutside client work I build labs to test designs before they reach production, and write small Python tools that take the repetition out of preventive maintenance.",
-  "location": "Jakarta, Indonesia",
+  "intro": "Network security engineer working remotely and on site for implementations. I take projects from implementation plan to handover — firewall and WAF deployments, SD-WAN, and cross-vendor migrations with minimal downtime.",
+  "about": "I'm a network security engineer who works remotely and goes on site whenever an implementation or project needs hands on the hardware. I hold the Fortinet Certified Solution Specialist and Fortinet Certified Professional certifications in Network Security.\n\nMost of my work is built around FortiGate: firewall and web application firewall deployments, SD-WAN across multiple sites, application delivery with FortiADC, and migrations from other vendors such as Palo Alto and Sophos with minimal downtime. The environments range from private groups to state-owned enterprises and government institutions.\n\nA typical project runs from the implementation plan and design review, through rack installation and configuration, to security and performance validation, handover documentation and post-implementation support.\n\nBetween projects I build labs to test designs before they reach production — SD-WAN, ADVPN, high availability and load balancing — and write small Python tools that automate data collection and preventive-maintenance reporting.",
+  "location": "Remote, Indonesia",
   "photo": "/uploads/profile/ahmad-saiful-huda.webp",
   "availability": {
-    "status": "limited",
-    "label": "Based in Jakarta, Indonesia"
+    "status": "open",
+    "label": "Remote, on site for implementations and projects"
   },
   "focus": [
     "Firewall & WAF implementation",
     "SD-WAN deployment & optimisation",
-    "Firewall migration & policy transition",
-    "Network security policy management"
+    "Cross-vendor firewall migration",
+    "Network security policy management",
+    "Application delivery (FortiADC)"
   ],
   "strengths": [
     "Technical documentation & reporting",
@@ -29,7 +30,7 @@
     "email": "saifulhuda020@gmail.com",
     "phone": "",
     "whatsapp": "",
-    "location": "Jakarta, Indonesia"
+    "location": "Remote, Indonesia"
   },
   "socials": [
     {
