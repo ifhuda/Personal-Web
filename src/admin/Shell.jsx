@@ -22,14 +22,14 @@ export const NAV = [
 
 function PublishBanner() {
   const { lastSave } = useAdmin();
-  const [visible, setVisible] = useState(false);
+  // Shown for each new save, hidden two minutes later.
+  const [expired, setExpired] = useState(null);
   useEffect(() => {
     if (!lastSave) return;
-    setVisible(true);
-    const t = setTimeout(() => setVisible(false), 120000);
+    const t = setTimeout(() => setExpired(lastSave.at), 120000);
     return () => clearTimeout(t);
   }, [lastSave]);
-  if (!visible) return null;
+  if (!lastSave || expired === lastSave.at) return null;
   return (
     <div role="status" className="border-b border-signal/30 bg-signal/10 px-5 py-2.5 text-sm">
       Saved to GitHub. Vercel is rebuilding the site; changes are usually live within 1–2 minutes.
@@ -44,9 +44,11 @@ function PublishBanner() {
 
 export default function Shell() {
   const { session, logout, files, loadError, loadContent } = useAdmin();
-  const [open, setOpen] = useState(false);
+  // The mobile menu belongs to the page it was opened on, so navigating closes it.
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  const [openOn, setOpenOn] = useState(null);
+  const open = openOn === pathname;
+  const setOpen = (v) => setOpenOn(v ? pathname : null);
 
   const nav = (
     <nav aria-label="Dashboard">

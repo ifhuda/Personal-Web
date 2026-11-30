@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Plus, Trash2 } from "lucide-react";
 import { useAdmin } from "./store.jsx";
 import { Button, useToast } from "./ui.jsx";
@@ -13,7 +13,12 @@ export default function CategoryManager({ fileKey, itemNoun, withIcon }) {
   const [open, setOpen] = useState(false);
   const [cats, setCats] = useState(data.categories);
   const [saving, setSaving] = useState(false);
-  useEffect(() => setCats(data.categories), [data.categories]);
+  // When the saved categories change (after a save or a reload), start from them again.
+  const [base, setBase] = useState(data.categories);
+  if (base !== data.categories) {
+    setBase(data.categories);
+    setCats(data.categories);
+  }
 
   const dirty = JSON.stringify(cats) !== JSON.stringify(data.categories);
   const used = (id) => data.items.filter((x) => x.category === id).length;
@@ -74,7 +79,7 @@ export default function CategoryManager({ fileKey, itemNoun, withIcon }) {
                   value={c.name}
                   onChange={(e) => update(i, { name: e.target.value })}
                   placeholder="Category name"
-                  className="min-w-[12rem] flex-1 rounded border border-line bg-abyss px-3 py-1.5 text-sm focus:border-signal focus:outline-none"
+                  className="min-w-[12rem] flex-1 rounded border border-line bg-abyss px-3 py-1.5 text-sm focus:border-signal focus:outline-hidden"
                 />
                 {withIcon && (
                   <select aria-label="Icon" value={c.icon} onChange={(e) => update(i, { icon: e.target.value })} className="rounded border border-line bg-abyss px-2 py-1.5 text-sm">

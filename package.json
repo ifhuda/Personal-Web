@@ -1,11 +1,11 @@
 {
   "name": "porto-gaptech",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
-  "description": "Personal portfolio of Ahmad Saiful Huda — static React site with a GitHub-backed admin CMS.",
+  "description": "Personal portfolio of Ahmad Saiful Huda \u2014 static React site with a GitHub-backed admin CMS.",
   "engines": {
-    "node": "22.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -14,25 +14,25 @@
     "preview": "vite preview --port 4173",
     "check": "node scripts/validate-content.mjs",
     "test": "node --test tests/*.test.mjs",
-    "lint": "eslint . --ext js,jsx,mjs --max-warnings 0",
+    "lint": "eslint . --max-warnings 0",
     "hash-password": "node scripts/hash-password.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.1.0",
-    "lucide-react": "^0.460.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router": "^7.18.7",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "autoprefixer": "^10.4.20",
-    "eslint": "^8.57.1",
-    "eslint-plugin-react": "^7.37.2",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.15",
-    "vite": "^5.4.11"
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
   }
 }

@@ -1,7 +1,7 @@
 import {
-  Activity, Cloud, Cpu, Database, Globe, Lock, Network, Server, Settings, Shield, Terminal, Wifi, Code2,
-  Linkedin, Github, Instagram, Youtube, Facebook, Twitter, Award, Link as LinkIcon,
+  Activity, Cloud, Cpu, Database, Globe, Lock, Network, Server, Settings, Shield, Terminal, Wifi, Code2, Award, Link as LinkIcon,
 } from "lucide-react";
+import { Linkedin, Github, Instagram, Youtube, Facebook, X as XLogo } from "./BrandIcons.jsx";
 import { SKILL_LEVELS } from "@shared/constants.js";
 
 export const SKILL_ICON_MAP = {
@@ -11,7 +11,7 @@ export const SKILL_ICON_MAP = {
 
 const SOCIAL_ICON_MAP = {
   linkedin: Linkedin, github: Github, instagram: Instagram, youtube: Youtube, facebook: Facebook,
-  x: Twitter, website: Globe, credly: Award, other: LinkIcon,
+  x: XLogo, website: Globe, credly: Award, other: LinkIcon,
 };
 
 export function SocialIcon({ platform, ...props }) {
@@ -46,7 +46,7 @@ export function SignalLevel({ level }) {
       {[1, 2, 3, 4].map((n) => (
         <span
           key={n}
-          className={`w-[4px] rounded-sm ${n <= level ? "bg-signal" : "bg-line"}`}
+          className={`w-[4px] rounded-xs ${n <= level ? "bg-signal" : "bg-line"}`}
           style={{ height: `${4 + n * 3}px` }}
         />
       ))}

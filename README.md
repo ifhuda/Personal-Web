@@ -1,6 +1,6 @@
 # Portfolio — Ahmad Saiful Huda
 
-Website portofolio statis (React + Vite, prerendered) dengan dashboard CMS di `/admin` yang menyimpan konten langsung ke repository GitHub ini. Di-host di Vercel: **https://porto.gaptech.cloud**
+Website portofolio statis (React 19 + Vite 8 + Tailwind 4, prerendered) dengan dashboard CMS di `/admin` yang menyimpan konten langsung ke repository GitHub ini. Di-host di Vercel: **https://porto.gaptech.cloud**
 
 - **Website publik**: HTML statis hasil prerender untuk setiap halaman. Tidak ada database, tidak ada server yang terus berjalan. SEO lengkap (meta, Open Graph, Twitter Card, JSON-LD Person, canonical, sitemap, robots).
 - **Admin / CMS**: aplikasi React terpisah di `/admin`. Login aman, CRUD semua konten, upload gambar & PDF, preview sebelum publish.
@@ -29,7 +29,7 @@ Admin (browser) ──HTTPS──▶ /api/* (Vercel Functions)
 ## Struktur
 
 ```
-api/                 Vercel Serverless Functions (Node 22)
+api/                 Vercel Serverless Functions (Node 26)
   _lib/              helper privat (tidak menjadi endpoint): env, http, session,
                      password (scrypt), ratelimit, storage (GitHub/local), files (validasi upload)
   auth/              login, logout, session, github (OAuth start), callback
@@ -48,11 +48,12 @@ scripts/             prerender, content-plugin (virtual:content), validate-conte
                      dev server, api-server, hash-password, vercel-ignore.sh
 tests/               test API end-to-end + adapter GitHub (node:test)
 vercel.json          build, routing, header keamanan, cache
+eslint.config.js     ESLint 10 flat config (aturan React Hooks terbaru)
 ```
 
 ## Menjalankan secara lokal
 
-Butuh Node.js 22.
+Butuh Node.js 26 (sesuai `engines` di package.json dan pengaturan Vercel).
 
 ```bash
 npm ci

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FileText, Trash2 } from "lucide-react";
 import { api } from "../api.js";
 import { useAdmin } from "../store.jsx";
@@ -25,17 +25,21 @@ export default function MediaPage() {
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState("all");
 
-  const load = useCallback(async () => {
+  const [tick, setTick] = useState(0); // bump to reload
+  const load = () => {
     setError(null);
-    try {
-      setList((await api("media?list=1")).files);
-    } catch (e) {
-      setError(e.message);
-    }
-  }, []);
+    setTick((n) => n + 1);
+  };
   useEffect(() => {
-    load();
-  }, [load]);
+    let alive = true;
+    api("media?list=1").then(
+      (r) => alive && setList(r.files),
+      (e) => alive && setError(e.message)
+    );
+    return () => {
+      alive = false;
+    };
+  }, [tick]);
 
   const used = useMemo(() => usedPaths(files), [files]);
   const shown = (list || []).filter((f) => (filter === "unused" ? !used.has(f.path) : filter === "all" ? true : f.path.startsWith(`/uploads/${filter}/`)));

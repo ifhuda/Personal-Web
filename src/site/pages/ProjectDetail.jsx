@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import { Github } from "../components/BrandIcons.jsx";
 import { useContent, formatMonth } from "../content.js";
 import { Img, RichText, Tags } from "../components/ui.jsx";
 import Lightbox from "../components/Lightbox.jsx";

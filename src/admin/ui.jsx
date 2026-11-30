@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Info, Loader2, X } from "lucide-react";
 
 export function Button({ variant = "secondary", size = "md", loading, children, className = "", ...props }) {
@@ -140,12 +140,14 @@ export function ToastProvider({ children }) {
     setToasts((t) => [...t, { id, tone, message, action }].slice(-4));
     if (timeout) setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), timeout);
   }, []);
-  const api = useRef(null);
-  api.current ??= {
-    success: (m, o) => push("success", m, o),
-    error: (m, o) => push("error", m, o),
-    info: (m, o) => push("info", m, o),
-  };
+  const api = useMemo(
+    () => ({
+      success: (m, o) => push("success", m, o),
+      error: (m, o) => push("error", m, o),
+      info: (m, o) => push("info", m, o),
+    }),
+    [push]
+  );
   const Icon = { success: CheckCircle2, error: AlertTriangle, info: Info };
   // Toasts live in a manual popover so they render in the top layer, above open modal dialogs.
   // Re-showing it on every change moves it above any dialog opened since.
@@ -157,7 +159,7 @@ export function ToastProvider({ children }) {
     if (toasts.length) el.showPopover();
   }, [toasts]);
   return (
-    <ToastContext.Provider value={api.current}>
+    <ToastContext.Provider value={api}>
       {children}
       <div
         ref={host}

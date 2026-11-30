@@ -1,8 +1,40 @@
 @import "@fontsource-variable/archivo/wdth.css";
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Design tokens exposed to Tailwind (v4 CSS-first config; replaces tailwind.config.js). */
+@theme {
+  --color-abyss: rgb(var(--abyss));
+  --color-panel: rgb(var(--panel));
+  --color-line: rgb(var(--line));
+  --color-mist: rgb(var(--mist));
+  --color-fog: rgb(var(--fog));
+  --color-signal: rgb(var(--signal));
+  --color-warn: rgb(var(--warn));
+  --color-ok: rgb(var(--ok));
+
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  /* Modular scale (~1.25) from a 17px base */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5625rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.953rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.441rem;
+  --text-3xl--line-height: 1.1;
+
+  --container-page: 72rem;
+
+  --radius-sm: 6px; /* `rounded` */
+  --radius-lg: 10px;
+}
 
 /* ---------- Tokens ----------
    Abyss  #070D1A  deep navy page
@@ -42,6 +74,13 @@
 [data-theme="light"][data-accent="teal"] { --signal: 0 125 100; }
 
 @layer base {
+  /* Tailwind v4 defaults borders to currentColor; keep the v3 look (subtle line colour). */
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    border-color: rgb(var(--line));
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
   html {
     @apply bg-abyss text-mist antialiased;
     font-family: "Archivo Variable", system-ui, sans-serif;
@@ -62,28 +101,35 @@
   }
 }
 
-@layer components {
-  /* Expanded width is the typographic signature of the site. */
-  .type-display {
-    font-variation-settings: "wdth" 125;
-    font-weight: 640;
-    letter-spacing: -0.02em;
-    line-height: 0.98;
-  }
-  .type-heading {
-    font-variation-settings: "wdth" 118;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
-  .link { @apply text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal; }
-  .btn {
-    @apply inline-flex items-center gap-2 rounded px-4 py-2.5 text-sm font-medium transition-colors;
-  }
-  .btn-primary { @apply btn bg-signal text-white hover:bg-signal/85; }
-  [data-theme="light"] .btn-primary { @apply text-white; }
-  .btn-ghost { @apply btn border border-line text-mist hover:border-fog; }
-  .tag { @apply inline-block rounded border border-line px-2 py-0.5 text-xs text-fog; }
+/* Expanded width is the typographic signature of the site. */
+@utility type-display {
+  font-variation-settings: "wdth" 125;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+@utility type-heading {
+  font-variation-settings: "wdth" 118;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility page {
+  @apply mx-auto w-full max-w-page px-5 sm:px-8;
+}
+@utility link {
+  @apply text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal;
+}
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded px-4 py-2.5 text-sm font-medium transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-signal text-white hover:bg-signal/85;
+}
+@utility btn-ghost {
+  @apply btn border border-line text-mist hover:border-fog;
+}
+@utility tag {
+  @apply inline-block rounded border border-line px-2 py-0.5 text-xs text-fog;
 }
 
 /* ---------- Hero topology: the one orchestrated moment ---------- */
