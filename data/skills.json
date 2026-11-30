@@ -1,0 +1,278 @@
+{
+  "categories": [
+    {
+      "id": "network-infrastructure",
+      "name": "Network infrastructure",
+      "icon": "network",
+      "order": 1
+    },
+    {
+      "id": "firewall-security",
+      "name": "Firewall & network security",
+      "icon": "shield",
+      "order": 2
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "icon": "lock",
+      "order": 3
+    },
+    {
+      "id": "server-virtualization",
+      "name": "Server & virtualization",
+      "icon": "server",
+      "order": 4
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & infrastructure",
+      "icon": "cloud",
+      "order": 5
+    },
+    {
+      "id": "devops-automation",
+      "name": "DevOps & automation",
+      "icon": "terminal",
+      "order": 6
+    },
+    {
+      "id": "sysadmin",
+      "name": "System administration",
+      "icon": "settings",
+      "order": 7
+    },
+    {
+      "id": "monitoring",
+      "name": "Monitoring & troubleshooting",
+      "icon": "activity",
+      "order": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "network-infrastructure-1",
+      "name": "VLAN & switching",
+      "category": "network-infrastructure",
+      "level": 4,
+      "order": 1
+    },
+    {
+      "id": "network-infrastructure-2",
+      "name": "Static, OSPF & BGP routing",
+      "category": "network-infrastructure",
+      "level": 3,
+      "order": 2
+    },
+    {
+      "id": "network-infrastructure-3",
+      "name": "LACP / link aggregation",
+      "category": "network-infrastructure",
+      "level": 3,
+      "order": 3
+    },
+    {
+      "id": "network-infrastructure-4",
+      "name": "Cisco Catalyst switching",
+      "category": "network-infrastructure",
+      "level": 3,
+      "order": 4
+    },
+    {
+      "id": "network-infrastructure-5",
+      "name": "FortiSwitch & FortiAP",
+      "category": "network-infrastructure",
+      "level": 4,
+      "order": 5
+    },
+    {
+      "id": "network-infrastructure-6",
+      "name": "MikroTik RouterOS",
+      "category": "network-infrastructure",
+      "level": 3,
+      "order": 6
+    },
+    {
+      "id": "network-infrastructure-7",
+      "name": "Wireless (FortiAP, UniFi)",
+      "category": "network-infrastructure",
+      "level": 3,
+      "order": 7
+    },
+    {
+      "id": "firewall-security-1",
+      "name": "FortiGate firewall policy",
+      "category": "firewall-security",
+      "level": 4,
+      "order": 1
+    },
+    {
+      "id": "firewall-security-2",
+      "name": "SD-WAN",
+      "category": "firewall-security",
+      "level": 4,
+      "order": 2
+    },
+    {
+      "id": "firewall-security-3",
+      "name": "IPsec & ADVPN",
+      "category": "firewall-security",
+      "level": 4,
+      "order": 3
+    },
+    {
+      "id": "firewall-security-4",
+      "name": "FortiGate HA (FGCP)",
+      "category": "firewall-security",
+      "level": 3,
+      "order": 4
+    },
+    {
+      "id": "firewall-security-5",
+      "name": "FortiWeb WAF",
+      "category": "firewall-security",
+      "level": 3,
+      "order": 5
+    },
+    {
+      "id": "firewall-security-6",
+      "name": "FortiADC load balancing",
+      "category": "firewall-security",
+      "level": 3,
+      "order": 6
+    },
+    {
+      "id": "firewall-security-7",
+      "name": "pfSense / OPNsense",
+      "category": "firewall-security",
+      "level": 3,
+      "order": 7
+    },
+    {
+      "id": "cybersecurity-1",
+      "name": "Firewall hardening",
+      "category": "cybersecurity",
+      "level": 3,
+      "order": 1
+    },
+    {
+      "id": "cybersecurity-2",
+      "name": "Network security design",
+      "category": "cybersecurity",
+      "level": 3,
+      "order": 2
+    },
+    {
+      "id": "cybersecurity-3",
+      "name": "Secure configuration review",
+      "category": "cybersecurity",
+      "level": 2,
+      "order": 3
+    },
+    {
+      "id": "server-virtualization-1",
+      "name": "Virtual labs (GNS3, FortiGate VM)",
+      "category": "server-virtualization",
+      "level": 3,
+      "order": 1
+    },
+    {
+      "id": "server-virtualization-2",
+      "name": "Ubuntu Server",
+      "category": "server-virtualization",
+      "level": 2,
+      "order": 2
+    },
+    {
+      "id": "cloud-1",
+      "name": "Microsoft Azure fundamentals",
+      "category": "cloud",
+      "level": 2,
+      "order": 1
+    },
+    {
+      "id": "cloud-2",
+      "name": "AWS fundamentals",
+      "category": "cloud",
+      "level": 2,
+      "order": 2
+    },
+    {
+      "id": "devops-automation-1",
+      "name": "Python for network automation",
+      "category": "devops-automation",
+      "level": 3,
+      "order": 1
+    },
+    {
+      "id": "devops-automation-2",
+      "name": "SSH-based data collection",
+      "category": "devops-automation",
+      "level": 3,
+      "order": 2
+    },
+    {
+      "id": "devops-automation-3",
+      "name": "Report generation (Excel, docx)",
+      "category": "devops-automation",
+      "level": 3,
+      "order": 3
+    },
+    {
+      "id": "devops-automation-4",
+      "name": "Git",
+      "category": "devops-automation",
+      "level": 2,
+      "order": 4
+    },
+    {
+      "id": "sysadmin-1",
+      "name": "DHCP & DNS services",
+      "category": "sysadmin",
+      "level": 3,
+      "order": 1
+    },
+    {
+      "id": "sysadmin-2",
+      "name": "Linux basics",
+      "category": "sysadmin",
+      "level": 2,
+      "order": 2
+    },
+    {
+      "id": "sysadmin-3",
+      "name": "Rack installation & cabling",
+      "category": "sysadmin",
+      "level": 4,
+      "order": 3
+    },
+    {
+      "id": "monitoring-1",
+      "name": "Root-cause troubleshooting",
+      "category": "monitoring",
+      "level": 4,
+      "order": 1
+    },
+    {
+      "id": "monitoring-2",
+      "name": "Preventive maintenance",
+      "category": "monitoring",
+      "level": 4,
+      "order": 2
+    },
+    {
+      "id": "monitoring-3",
+      "name": "Cacti monitoring",
+      "category": "monitoring",
+      "level": 2,
+      "order": 3
+    },
+    {
+      "id": "monitoring-4",
+      "name": "Incident documentation",
+      "category": "monitoring",
+      "level": 3,
+      "order": 4
+    }
+  ]
+}

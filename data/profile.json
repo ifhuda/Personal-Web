@@ -1,0 +1,49 @@
+{
+  "name": "Ahmad Saiful Huda",
+  "title": "Network Security Engineer",
+  "headline": "I design, deploy and harden enterprise networks — FortiGate, SD-WAN, IPsec and the switching underneath them.",
+  "intro": "Network security engineer based in Jakarta. I handle Fortinet implementations end to end: planning documents, rack-and-stack, configuration, testing, handover and post-implementation support.",
+  "about": "I graduated in Informatics Engineering from Institut Teknologi Telkom Purwokerto and started my career in networking, where I still feel most at home.\n\nMy day-to-day work is Fortinet-centred: FortiGate firewalls, FortiSwitch, FortiAP, FortiWeb and FortiADC, alongside Cisco switching. I work with project teams to make sure every step follows the implementation plan, then stay on for troubleshooting once the network is live.\n\nOutside client work I run a small RT/RW Net business in Pekalongan, which keeps me close to the less glamorous side of networking: cabling, outages and customers who just want the internet to work. I build labs (SD-WAN, ADVPN, HA, load balancing) to test designs before they reach production, and I write small Python tools to take the repetition out of preventive maintenance.",
+  "location": "Jakarta, Indonesia",
+  "photo": "/uploads/profile/ahmad-saiful-huda.webp",
+  "availability": {
+    "status": "open",
+    "label": "Open to network & security engineering roles"
+  },
+  "focus": [
+    "Fortinet security fabric",
+    "SD-WAN & IPsec VPN",
+    "Enterprise switching & routing",
+    "Network automation with Python"
+  ],
+  "strengths": [
+    "Communication",
+    "Teamwork",
+    "Problem solving",
+    "Time management",
+    "Working under pressure"
+  ],
+  "contact": {
+    "email": "saifulhuda020@gmail.com",
+    "phone": "+62 852 2909 8083",
+    "whatsapp": "6285229098083",
+    "location": "Jakarta, Indonesia"
+  },
+  "socials": [
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ipulhuda/"
+    },
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "url": "https://github.com/ifhuda"
+    },
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/_ipulhuda"
+    }
+  ]
+}
