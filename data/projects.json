@@ -47,7 +47,7 @@
       "results": "",
       "featured": true,
       "status": "published",
-      "order": 1
+      "order": 2
     },
     {
       "id": "lab-fortigate-ha",
@@ -69,9 +69,9 @@
       "challenges": "",
       "solutions": "",
       "results": "",
-      "featured": true,
+      "featured": false,
       "status": "published",
-      "order": 2
+      "order": 4
     },
     {
       "id": "ssh-inventory-automation",
@@ -121,32 +121,43 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 4
+      "order": 5
     },
     {
       "id": "lab-sd-wan-ipsec-static",
       "slug": "lab-sd-wan-ipsec-static",
-      "title": "SD-WAN & IPsec with static routing",
+      "title": "SD-WAN over IPsec: head office and three branches",
       "category": "sd-wan-vpn",
       "date": "2024-06",
-      "summary": "The same four-branch topology as the BGP lab, built first with static routing.",
-      "description": "Lab for SD-WAN and IPsec implementation using static routing. Four branch offices connect to head office over the public internet through IPsec tunnels, and SD-WAN rules steer traffic across the available paths.",
+      "summary": "FortiGate SD-WAN for a Jakarta head office and three branches over dual ISPs, documented from requirements to tested configuration.",
+      "description": "An SD-WAN build documented end to end. The head-office FortiGate (FGT-HQ-DC) in Jakarta connects branch FortiGates in West Java, Central Java and Yogyakarta through IPsec tunnels over two internet links, and SD-WAN decides which path each flow takes.\n\nThe documentation covers the hardware and firmware inventory, topology planning, interface and IP mapping, SD-WAN zones and members, IPsec tunnels, performance SLAs, SD-WAN rules, static routes, firewall policies and connectivity tests for every site.",
       "technologies": [
-        "FortiGate",
+        "FortiGate 7.0",
         "SD-WAN",
         "IPsec",
-        "Static routing"
+        "Dial-up VPN",
+        "Performance SLA",
+        "Static routing",
+        "MikroTik",
+        "Cisco"
       ],
-      "thumbnail": "/uploads/projects/lab-sdwan-ipsec-fundamentals.webp",
-      "gallery": [],
-      "projectUrl": "https://drive.google.com/drive/folders/1qK5fmdSoe_BQh04wTL86fOA194ooMOEw?usp=sharing",
+      "thumbnail": "/uploads/projects/sd-wan-hq-branch-planning.webp",
+      "gallery": [
+        "/uploads/projects/sd-wan-hq-branch-design.webp",
+        "/uploads/projects/sd-wan-hq-branch-interfaces.webp",
+        "/uploads/projects/sd-wan-hq-branch-sla.webp",
+        "/uploads/projects/sd-wan-hq-branch-rules.webp",
+        "/uploads/projects/sd-wan-hq-branch-testing.webp",
+        "/uploads/projects/lab-sdwan-ipsec-fundamentals.webp"
+      ],
+      "projectUrl": "https://porto.gaptech.cloud/uploads/docs/sd-wan-fortinet.pdf",
       "githubUrl": "",
-      "challenges": "",
-      "solutions": "",
-      "results": "",
-      "featured": false,
+      "challenges": "- Head office in Jakarta; branches in West Java, Central Java and Yogyakarta\n- Two WAN links per site: ISP1 with a static IP, ISP2 with a dynamic IP\n- IPsec site-to-site over ISP1 and dial-up IPsec over ISP2\n- Branches communicate with each other through the head office\n- The server farm must not be reachable from the internet",
+      "solutions": "- SD-WAN zones combining both ISP links, with the IPsec tunnels as SD-WAN members\n- Performance SLAs probing each path, and SD-WAN rules steering traffic to the healthy link\n- Static routes over the SD-WAN zone, sending branch-to-branch traffic through the head office\n- Firewall policies giving branches access to the server farm while keeping it closed to the internet",
+      "results": "Connectivity between the head office and every branch was tested and recorded; each configuration step is documented with screenshots for both the hub and the branches.",
+      "featured": true,
       "status": "published",
-      "order": 5
+      "order": 1
     },
     {
       "id": "lab-glsb-fortiadc",

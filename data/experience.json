@@ -1,51 +1,48 @@
 {
   "items": [
     {
-      "id": "network-security-engineer-freelance",
-      "company": "Self-employed",
+      "id": "raksha-nawasena-arutala",
+      "company": "PT Raksha Nawasena Arutala",
       "position": "Network Security Engineer",
       "location": "Jakarta, Indonesia",
-      "employmentType": "Freelance",
-      "startDate": "2024-04",
+      "employmentType": "",
+      "startDate": "2025-02",
       "endDate": "",
-      "summary": "Work alongside project teams to make sure each step runs to plan, and provide technical support and documentation for Fortinet products.",
+      "summary": "Work with project teams so every implementation follows the approved plan, providing technical support and documentation across enterprise and government environments.",
       "responsibilities": [
-        "Prepare technical documents and network implementation plans for reference and approval.",
-        "Prepare configurations and physically install network devices in the rack.",
-        "Test connectivity and performance, then provide post-implementation support when issues arise.",
-        "Write final implementation reports with technical details, test notes and user guides."
+        "Prepare technical documentation and detailed implementation plans for review and approval.",
+        "Design and implement firewall, web application firewall (WAF) and SD-WAN solutions to project requirements.",
+        "Configure and physically install network and security devices in racks and data centres.",
+        "Run firewall and network migrations with minimal downtime and a clean policy transition.",
+        "Validate connectivity, security and performance against the design specification.",
+        "Support the network after go-live and resolve network and security incidents.",
+        "Write final implementation reports with test results and user guides."
       ],
-      "achievements": [
-        "Implemented enterprise network, FortiSwitch, FortiAP and Cisco switching at Kementerian Luar Negeri Republik Indonesia.",
-        "Supported migration of WAF from Sophos to FortiWeb at PT Pembangkitan Jawa-Bali.",
-        "Supported FortiGate hardening at PT Bank Rakyat Indonesia.",
-        "Supported FortiADC deployment at Badan Pemeriksa Keuangan Republik Indonesia."
-      ],
+      "achievements": [],
       "technologies": [
         "FortiGate",
-        "FortiWeb",
+        "WAF",
+        "SD-WAN",
         "FortiADC",
-        "FortiSwitch",
-        "FortiAP",
-        "Cisco"
+        "Firewall migration"
       ],
       "order": 1
     },
     {
-      "id": "net-sistem-infotama",
-      "company": "PT Net Sistem Infotama",
-      "position": "Network Engineer",
+      "id": "freelance-network-engineer",
+      "company": "Self-employed",
+      "position": "Freelance Network Engineer",
       "location": "Jakarta, Indonesia",
-      "employmentType": "Full-time",
+      "employmentType": "Freelance",
       "startDate": "2023-11",
-      "endDate": "2024-05",
-      "summary": "Network installation, troubleshooting, maintenance and monitoring across Cisco switches, FortiGate, FortiSwitch and access points.",
+      "endDate": "2025-01",
+      "summary": "Installation, troubleshooting, maintenance and monitoring for client networks built on Cisco switches, FortiGate, FortiSwitch and access points.",
       "responsibilities": [
-        "Prepare configurations and test connectivity and performance so devices work as planned.",
-        "Provide post-implementation technical support.",
-        "Give user guides and basic training to internal IT staff.",
-        "Respond quickly to network incidents reported by users or monitoring systems.",
-        "Document incidents and fixes, and compile preventive-maintenance and monitoring reports."
+        "Installed, configured, troubleshot and monitored networks across multiple client environments.",
+        "Configured and maintained switching, firewall and wireless infrastructure for stable connectivity and performance.",
+        "Ran network performance tests and resolved operational incidents.",
+        "Provided post-implementation support and user guidance.",
+        "Documented incidents and prepared preventive-maintenance reports."
       ],
       "achievements": [],
       "technologies": [
@@ -55,51 +52,6 @@
         "FortiAP"
       ],
       "order": 2
-    },
-    {
-      "id": "rt-rw-net",
-      "company": "RT/RW Net",
-      "position": "Network Administrator & Owner",
-      "location": "Pekalongan, Indonesia",
-      "employmentType": "Own business",
-      "startDate": "2020-02",
-      "endDate": "",
-      "summary": "Neighbourhood internet business I run on the side — installation, configuration and monitoring are all mine.",
-      "responsibilities": [
-        "Install network infrastructure: routers, switches, access points and cabling.",
-        "Troubleshoot outages down to the root cause.",
-        "Update and upgrade equipment and software as needed."
-      ],
-      "achievements": [],
-      "technologies": [
-        "MikroTik",
-        "Wireless",
-        "Cabling"
-      ],
-      "order": 3
-    },
-    {
-      "id": "diskominfo-jateng",
-      "company": "Diskominfo Provinsi Jawa Tengah",
-      "position": "IT Support Intern",
-      "location": "Semarang, Indonesia",
-      "employmentType": "Internship",
-      "startDate": "2018-06",
-      "endDate": "2018-09",
-      "summary": "Network installation, troubleshooting, maintenance and monitoring with Cacti.",
-      "responsibilities": [
-        "Helped maintain and service network hardware.",
-        "Helped identify and diagnose issues in the office network.",
-        "Configured MikroTik routers and UniFi wireless devices.",
-        "Monitored network performance and health with Cacti."
-      ],
-      "achievements": [],
-      "technologies": [
-        "MikroTik",
-        "UniFi",
-        "Cacti"
-      ],
-      "order": 4
     }
   ]
 }

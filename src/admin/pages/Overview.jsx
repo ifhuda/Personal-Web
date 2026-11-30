@@ -39,7 +39,7 @@ export default function Overview() {
   const p = files.projects.data.items;
   const stats = [
     { label: "Projects", value: p.length, note: `${p.filter((x) => x.status === "draft").length} draft`, to: "/projects" },
-    { label: "Experiences", value: files.experience.data.items.length, to: "/experience" },
+    { label: "Client projects", value: files.clients.data.items.length, note: `${files.experience.data.items.length} roles`, to: "/clients" },
     { label: "Certifications", value: files.certifications.data.items.length, to: "/certifications" },
     { label: "Skills", value: files.skills.data.items.length, note: `${files.skills.data.categories.length} categories`, to: "/skills" },
   ];

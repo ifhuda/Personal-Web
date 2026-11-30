@@ -43,7 +43,7 @@ export default function ProjectDetail() {
         <div className="mt-6 flex flex-wrap gap-3">
           {p.projectUrl && (
             <a href={p.projectUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              Open project <ExternalLink size={15} aria-hidden="true" />
+              {p.projectUrl.toLowerCase().endsWith(".pdf") ? "Read the documentation (PDF)" : "Open project"} <ExternalLink size={15} aria-hidden="true" />
             </a>
           )}
           {p.githubUrl && (

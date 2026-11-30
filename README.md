@@ -98,7 +98,7 @@ Lihat [.env.example](.env.example) untuk daftar lengkap dan penjelasannya. Ringk
 - Brute force: 5 percobaan / 15 menit per IP + batas global 30/jam.
 - Semua input divalidasi zod di server; link hanya `http(s)://`; konten dirender tanpa `innerHTML` (anti-XSS).
 - Upload: allow-list ekstensi per folder, cek magic bytes (SVG/HTML yang di-rename ditolak), maks 3 MB, nama file diacak.
-- Path allow-list: API hanya bisa menyentuh 7 file `data/*.json` dan `public/uploads/<jenis>/<nama>`.
+- Path allow-list: API hanya bisa menyentuh 8 file `data/*.json` dan `public/uploads/<jenis>/<nama>`.
 - Konflik: setiap simpan membawa SHA file; jika berubah di tempat lain → 409, tidak ada tulisan yang menimpa diam-diam.
 - Header: CSP ketat, HSTS, nosniff, frame-ancestors self, `noindex` untuk `/admin`.
 

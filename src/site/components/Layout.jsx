@@ -6,8 +6,8 @@ import { SocialIcon } from "./ui.jsx";
 
 const NAV = [
   { href: "/#about", label: "About", section: "about" },
-  { href: "/#skills", label: "Skills", section: "skills" },
   { href: "/#experience", label: "Experience", section: "experience" },
+  { href: "/#clients", label: "Clients", section: "clients" },
   { href: "/projects", label: "Projects", section: "projects" },
   { href: "/#certifications", label: "Certifications", section: "certifications" },
   { href: "/resume", label: "Resume" },
@@ -118,18 +118,7 @@ function SiteFooter() {
           <p className="mt-1 text-sm text-fog">{profile.title}</p>
           {settings.footer.text && <p className="mt-4 max-w-sm text-sm text-fog">{settings.footer.text}</p>}
         </div>
-        <div className="flex flex-col gap-6 sm:items-end">
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-fog sm:justify-end">
-              {NAV.filter((n) => !n.section || settings.sections[n.section] !== false).map((n) => (
-                <li key={n.href}>
-                  <a href={n.href} className="hover:text-mist">
-                    {n.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <div className="flex sm:justify-end">
           <ul className="flex gap-2">
             {profile.socials.map((s) => (
               <li key={s.url}>

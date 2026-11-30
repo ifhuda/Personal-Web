@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "id": "pertamina-bina-medika",
+      "client": "PT Pertamina Bina Medika",
+      "work": "Firewall deployment and migration to strengthen network security and operational reliability.",
+      "type": "Firewall",
+      "technologies": [
+        "FortiGate"
+      ],
+      "order": 1
+    },
+    {
+      "id": "triputra-agro-persada",
+      "client": "PT Triputra Agro Persada",
+      "work": "FortiGate implementation and ongoing maintenance.",
+      "type": "Firewall",
+      "technologies": [
+        "FortiGate"
+      ],
+      "order": 2
+    },
+    {
+      "id": "pln-nusantara-power-waf",
+      "client": "PT PLN Nusantara Power (headquarters)",
+      "work": "Designed and executed firewall and web application firewall implementation and migration to strengthen network and application protection.",
+      "type": "Firewall & WAF",
+      "technologies": [
+        "FortiGate",
+        "WAF"
+      ],
+      "order": 3
+    },
+    {
+      "id": "rsud-dr-soetomo",
+      "client": "RSUD Dr. Soetomo",
+      "work": "Firewall migration to reinforce security and keep network performance stable.",
+      "type": "Firewall migration",
+      "technologies": [
+        "FortiGate"
+      ],
+      "order": 4
+    },
+    {
+      "id": "pln-nusantara-power-sdwan",
+      "client": "PT PLN Nusantara Power",
+      "work": "Enterprise SD-WAN deployment for network resilience, traffic optimisation and inter-site connectivity.",
+      "type": "SD-WAN",
+      "technologies": [
+        "FortiGate",
+        "SD-WAN"
+      ],
+      "order": 5
+    },
+    {
+      "id": "kawan-lama-group",
+      "client": "PT Kawan Lama Group",
+      "work": "Cross-vendor firewall migration from Palo Alto to FortiGate with consistent security-policy enforcement.",
+      "type": "Firewall migration",
+      "technologies": [
+        "Palo Alto",
+        "FortiGate"
+      ],
+      "order": 6
+    },
+    {
+      "id": "bpk-ri",
+      "client": "Badan Pemeriksa Keuangan Republik Indonesia",
+      "work": "Application delivery controller implementation and support for load distribution and high availability.",
+      "type": "ADC",
+      "technologies": [
+        "FortiADC"
+      ],
+      "order": 7
+    },
+    {
+      "id": "pembangkitan-jawa-bali",
+      "client": "PT Pembangkitan Jawa-Bali",
+      "work": "Web application firewall migration from Sophos to Fortinet with centralised policy management.",
+      "type": "WAF migration",
+      "technologies": [
+        "Sophos",
+        "Fortinet WAF"
+      ],
+      "order": 8
+    },
+    {
+      "id": "kemenlu-ri",
+      "client": "Kementerian Luar Negeri Republik Indonesia",
+      "work": "Configured and integrated enterprise switching and wireless infrastructure for secure, scalable connectivity.",
+      "type": "Network infrastructure",
+      "technologies": [
+        "FortiSwitch",
+        "FortiAP",
+        "Cisco"
+      ],
+      "order": 9
+    }
+  ]
+}

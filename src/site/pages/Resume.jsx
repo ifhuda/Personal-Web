@@ -12,8 +12,8 @@ function Block({ title, children }) {
 }
 
 export default function Resume() {
-  const { profile, experience, education, skills, certifications, cvUrl } = useContent();
-  const certs = certifications.filter((c) => c.type === "certification");
+  const { profile, experience, clients, education, skills, certifications, cvUrl } = useContent();
+  const certs = certifications.filter((c) => c.type === "certification" && !isExpired(c.expiryDate));
   return (
     <div className="page max-w-4xl pb-24 pt-14 sm:pt-20">
       <header className="flex flex-wrap items-end justify-between gap-6">
@@ -62,6 +62,19 @@ export default function Resume() {
           </ul>
         </Block>
 
+        {clients.length > 0 && (
+          <Block title="Client projects">
+            <ul className="space-y-2 text-sm">
+              {clients.map((c) => (
+                <li key={c.id}>
+                  <span className="font-medium">{c.client}</span>
+                  <span className="text-fog"> — {c.work}</span>
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
+
         <Block title="Education">
           <ul className="space-y-4">
             {education.map((e) => (
@@ -89,6 +102,12 @@ export default function Resume() {
               );
             })}
           </dl>
+          {profile.strengths.length > 0 && (
+            <dl className="mt-3 grid gap-1 text-sm sm:grid-cols-[13rem_1fr]">
+              <dt className="text-fog">Professional</dt>
+              <dd>{profile.strengths.join(", ")}</dd>
+            </dl>
+          )}
           <p className="mt-4 text-xs text-fog">
             Listed: skills at “{SKILL_LEVELS[3]}” level or above. The full list is on the home page.
           </p>
@@ -104,7 +123,7 @@ export default function Resume() {
                   </span>
                   <span className="text-fog">
                     {formatMonth(c.issueDate)}
-                    {c.expiryDate && isExpired(c.expiryDate) ? `, expired ${formatMonth(c.expiryDate)}` : ""}
+                    {c.expiryDate ? ` – ${formatMonth(c.expiryDate)}` : ""}
                   </span>
                 </li>
               ))}

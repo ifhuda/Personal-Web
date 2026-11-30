@@ -1,6 +1,6 @@
 // Configuration for each list-type content collection in the dashboard.
 import {
-  projectSchema, experienceItemSchema, certificationItemSchema, educationItemSchema,
+  projectSchema, experienceItemSchema, certificationItemSchema, educationItemSchema, clientItemSchema,
 } from "@shared/schema.js";
 import { z } from "zod";
 import { CERT_TYPES, SKILL_LEVELS, SKILL_ICONS } from "@shared/constants.js";
@@ -98,6 +98,31 @@ export const experienceConfig = {
   ],
 };
 
+/* ---------------- client work ---------------- */
+export const clientsConfig = {
+  key: "clients",
+  list: "items",
+  title: "Client work",
+  singular: "client project",
+  description: "Client implementations shown on the home page and the resume. Only list clients you are allowed to name publicly.",
+  schema: clientItemSchema,
+  label: (c) => c.client,
+  idFrom: (c) => `${c.client} ${c.type}`,
+  previewRoute: () => "/#clients",
+  searchText: (c) => [c.client, c.work, c.type, c.technologies.join(" ")].join(" "),
+  columns: [
+    { label: "Client", render: (c) => <Title main={c.client} sub={c.work} /> },
+    { label: "Type", render: (c) => <span className="whitespace-nowrap text-fog">{c.type}</span> },
+  ],
+  newItem: () => ({ id: "", client: "", work: "", type: "", technologies: [], order: 0 }),
+  fields: () => [
+    { name: "client", label: "Client", required: true, full: true },
+    { name: "work", label: "What you did", type: "textarea", rows: 3, required: true, full: true, help: "One sentence: the work and its purpose." },
+    { name: "type", label: "Type of work", placeholder: "Firewall migration, SD-WAN, WAF…" },
+    { name: "technologies", label: "Technologies", type: "tags" },
+  ],
+};
+
 /* ---------------- certifications ---------------- */
 export const certificationsConfig = {
   key: "certifications",
@@ -113,11 +138,11 @@ export const certificationsConfig = {
   filters: () => [{ name: "type", label: "Type", options: Object.entries(CERT_TYPES).map(([value, label]) => ({ value, label })) }],
   columns: [
     { label: "Name", render: (c) => <div className="flex items-center gap-3"><Thumb src={c.image?.endsWith(".pdf") ? "" : c.image} /><Title main={c.name} sub={c.issuer} /></div> },
-    { label: "Type", render: (c) => CERT_TYPES[c.type] },
+    { label: "Type", render: (c) => <div className="flex gap-1.5">{CERT_TYPES[c.type]}{c.featured && <Badge tone="signal">Highlighted</Badge>}</div> },
     { label: "Issued", render: (c) => <span className="whitespace-nowrap text-fog">{fmtMonth(c.issueDate)}</span> },
     { label: "Expires", render: (c) => <span className="whitespace-nowrap text-fog">{fmtMonth(c.expiryDate) || "—"}</span> },
   ],
-  newItem: () => ({ id: "", name: "", issuer: "", type: "certification", issueDate: "", expiryDate: "", credentialId: "", image: "", verifyUrl: "", description: "", order: 0 }),
+  newItem: () => ({ id: "", name: "", issuer: "", type: "certification", issueDate: "", expiryDate: "", credentialId: "", image: "", verifyUrl: "", description: "", featured: false, order: 0 }),
   fields: () => [
     { name: "name", label: "Certification name", required: true, full: true },
     { name: "issuer", label: "Issuer", required: true },
@@ -125,6 +150,7 @@ export const certificationsConfig = {
     { name: "issueDate", label: "Issue date", type: "month" },
     { name: "expiryDate", label: "Expiry date", type: "month", help: "Leave empty if it does not expire." },
     { name: "credentialId", label: "Credential ID" },
+    { name: "featured", label: "Highlight", type: "checkbox", checkboxLabel: "Show as a large card with the certificate image" },
     { name: "verifyUrl", label: "Verification link", type: "url", placeholder: "https://" },
     { name: "image", label: "Certificate", type: "image", kind: "certificates", pdf: true, full: true },
     { name: "description", label: "Description", type: "textarea", rows: 3, full: true },
