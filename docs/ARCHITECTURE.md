@@ -91,7 +91,7 @@
 - `/assets/pdf/resume.pdf` (link lama) di-redirect ke `/cv.pdf`.
 
 ### Pembaruan November 2026
-- Konten disesuaikan dengan CV November 2026: posisi di PT Raksha Nawasena Arutala, freelance 2023–2025, 9 proyek klien (koleksi baru `clients`), pendidikan S1 saja.
+- Konten disesuaikan dengan CV November 2026: posisi full-time sejak Februari 2025 (nama perusahaan sengaja tidak ditampilkan), freelance 2023–2025, 9 proyek klien (koleksi baru `clients`), pendidikan S1 saja.
 - Sertifikasi Fortinet FCSS, FCP, FCA dan FCF (berlaku s.d. Juni 2027) ditambahkan sebagai sertifikasi utama (`featured`). BNSP CNA dan tiga sertifikat ID-Networkers yang sudah kedaluwarsa dihapus; versi lamanya tetap ada di riwayat git.
 - Proyek "SD-WAN over IPsec" diperkaya dari deck dokumentasi (requirement, solusi, galeri slide, tautan PDF).
 - Kode beranda dipecah per section di `src/site/sections/`; urutan dan visibilitas diatur di `pages/Home.jsx` + Website settings.

@@ -1,6 +1,6 @@
 // Per-route SEO metadata. Used by the prerenderer (full <head>) and on the client (document.title).
 export function getMeta(pathname, content) {
-  const { profile, settings, projects, experience, certifications } = content;
+  const { profile, settings, projects, certifications } = content;
   const base = settings.siteUrl.replace(/\/$/, "");
   const path = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
   const abs = (p) => (p && p.startsWith("/") ? base + p : p);
@@ -16,9 +16,6 @@ export function getMeta(pathname, content) {
     address: profile.location ? { "@type": "PostalAddress", addressLocality: profile.location } : undefined,
     sameAs: profile.socials.map((s) => s.url),
     knowsAbout: profile.focus,
-    worksFor: experience.find((e) => !e.endDate && e.company !== "Self-employed")
-      ? { "@type": "Organization", name: experience.find((e) => !e.endDate && e.company !== "Self-employed").company }
-      : undefined,
     hasCredential: certifications
       .filter((c) => c.featured)
       .map((c) => ({

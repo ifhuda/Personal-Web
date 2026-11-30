@@ -16,7 +16,7 @@ export default function Hero() {
       <div className="lg:col-span-7">
         <div className="flex items-center gap-4">
           {profile.photo && (
-            <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="64" height="64" className="h-16 w-16 rounded-lg object-cover" />
+            <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="64" height="64" className="h-16 w-16 rounded-full object-cover" />
           )}
           {profile.availability.label && (
             <p className="flex items-center gap-2 text-sm text-fog">

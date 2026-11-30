@@ -1,8 +1,9 @@
 {
   "items": [
     {
-      "id": "pertamina-bina-medika",
-      "client": "PT Pertamina Bina Medika",
+      "id": "healthcare-firewall-deployment",
+      "client": "Healthcare",
+      "segment": "State-owned enterprise",
       "work": "Firewall deployment and migration to strengthen network security and operational reliability.",
       "type": "Firewall",
       "technologies": [
@@ -11,8 +12,9 @@
       "order": 1
     },
     {
-      "id": "triputra-agro-persada",
-      "client": "PT Triputra Agro Persada",
+      "id": "agribusiness-fortigate",
+      "client": "Agribusiness",
+      "segment": "Private group",
       "work": "FortiGate implementation and ongoing maintenance.",
       "type": "Firewall",
       "technologies": [
@@ -21,9 +23,10 @@
       "order": 2
     },
     {
-      "id": "pln-nusantara-power-waf",
-      "client": "PT PLN Nusantara Power (headquarters)",
-      "work": "Designed and executed firewall and web application firewall implementation and migration to strengthen network and application protection.",
+      "id": "energy-firewall-waf",
+      "client": "Energy",
+      "segment": "State-owned enterprise",
+      "work": "Designed and executed firewall and web application firewall implementation and migration at headquarters, strengthening network and application protection.",
       "type": "Firewall & WAF",
       "technologies": [
         "FortiGate",
@@ -32,8 +35,9 @@
       "order": 3
     },
     {
-      "id": "rsud-dr-soetomo",
-      "client": "RSUD Dr. Soetomo",
+      "id": "hospital-firewall-migration",
+      "client": "Healthcare",
+      "segment": "Public hospital",
       "work": "Firewall migration to reinforce security and keep network performance stable.",
       "type": "Firewall migration",
       "technologies": [
@@ -42,8 +46,9 @@
       "order": 4
     },
     {
-      "id": "pln-nusantara-power-sdwan",
-      "client": "PT PLN Nusantara Power",
+      "id": "energy-sd-wan",
+      "client": "Energy",
+      "segment": "State-owned enterprise",
       "work": "Enterprise SD-WAN deployment for network resilience, traffic optimisation and inter-site connectivity.",
       "type": "SD-WAN",
       "technologies": [
@@ -53,8 +58,9 @@
       "order": 5
     },
     {
-      "id": "kawan-lama-group",
-      "client": "PT Kawan Lama Group",
+      "id": "retail-firewall-migration",
+      "client": "Retail & distribution",
+      "segment": "Private group",
       "work": "Cross-vendor firewall migration from Palo Alto to FortiGate with consistent security-policy enforcement.",
       "type": "Firewall migration",
       "technologies": [
@@ -64,8 +70,9 @@
       "order": 6
     },
     {
-      "id": "bpk-ri",
-      "client": "Badan Pemeriksa Keuangan Republik Indonesia",
+      "id": "government-adc",
+      "client": "Government",
+      "segment": "Central government institution",
       "work": "Application delivery controller implementation and support for load distribution and high availability.",
       "type": "ADC",
       "technologies": [
@@ -74,8 +81,9 @@
       "order": 7
     },
     {
-      "id": "pembangkitan-jawa-bali",
-      "client": "PT Pembangkitan Jawa-Bali",
+      "id": "energy-waf-migration",
+      "client": "Energy",
+      "segment": "State-owned enterprise",
       "work": "Web application firewall migration from Sophos to Fortinet with centralised policy management.",
       "type": "WAF migration",
       "technologies": [
@@ -85,8 +93,9 @@
       "order": 8
     },
     {
-      "id": "kemenlu-ri",
-      "client": "Kementerian Luar Negeri Republik Indonesia",
+      "id": "government-network",
+      "client": "Government",
+      "segment": "Ministry",
       "work": "Configured and integrated enterprise switching and wireless infrastructure for secure, scalable connectivity.",
       "type": "Network infrastructure",
       "technologies": [

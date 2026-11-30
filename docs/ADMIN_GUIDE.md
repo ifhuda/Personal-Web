@@ -21,7 +21,7 @@ Nama, title, foto, headline, introduction, about, availability (hijau/kuning/abu
 - **Save and publish** menyimpan; **Discard changes** membatalkan.
 - Jika Anda pindah halaman dengan perubahan belum disimpan, akan muncul konfirmasi.
 - Format teks panjang: baris kosong = paragraf baru; baris diawali `- ` = bullet.
-- WhatsApp: hanya angka dengan kode negara (`6285229098083`). Kosongkan untuk menyembunyikan tombol.
+- WhatsApp: hanya angka dengan kode negara (misalnya `6281234567890`). Kosongkan untuk menyembunyikan tombol.
 
 ## Projects
 
