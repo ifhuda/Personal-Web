@@ -1,0 +1,374 @@
+{
+  "categories": [
+    {
+      "id": "network-security",
+      "name": "Network security"
+    },
+    {
+      "id": "sd-wan-vpn",
+      "name": "SD-WAN & VPN"
+    },
+    {
+      "id": "enterprise-network",
+      "name": "Enterprise networking"
+    },
+    {
+      "id": "automation",
+      "name": "Automation"
+    },
+    {
+      "id": "research",
+      "name": "Research & academic"
+    }
+  ],
+  "items": [
+    {
+      "id": "lab-advpn-sd-wan",
+      "slug": "lab-advpn-sd-wan",
+      "title": "ADVPN SD-WAN lab",
+      "category": "sd-wan-vpn",
+      "date": "2024-04",
+      "summary": "Hub-and-spoke FortiGate SD-WAN with ADVPN shortcuts between branches, routed over BGP.",
+      "description": "Lab for Auto-Discovery VPN (ADVPN) on top of FortiGate SD-WAN. Branch FortiGates connect to the hub over IPsec overlays and learn routes through BGP; when two branches need to talk, ADVPN builds a direct shortcut tunnel between them instead of hair-pinning traffic through the hub. The topology also includes cloud breakout paths to Azure and Google Cloud.",
+      "technologies": [
+        "FortiGate",
+        "ADVPN",
+        "SD-WAN",
+        "IPsec",
+        "BGP",
+        "GNS3"
+      ],
+      "thumbnail": "/uploads/projects/lab-advpn-sdwan.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": true,
+      "status": "published",
+      "order": 1
+    },
+    {
+      "id": "lab-fortigate-ha",
+      "slug": "lab-fortigate-ha",
+      "title": "FortiGate HA swing test (active-passive)",
+      "category": "network-security",
+      "date": "2024-06",
+      "summary": "Active-passive FortiGate cluster built to rehearse failover before touching a production pair.",
+      "description": "Lab built to understand how FortiGate High Availability behaves in practice: cluster formation, session sync and what actually happens to traffic during a failover swing.",
+      "technologies": [
+        "FortiGate",
+        "FGCP",
+        "High Availability"
+      ],
+      "thumbnail": "/uploads/projects/lab-fortigate-ha.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": true,
+      "status": "published",
+      "order": 2
+    },
+    {
+      "id": "ssh-inventory-automation",
+      "slug": "ssh-inventory-automation",
+      "title": "Inventory collection over SSH",
+      "category": "automation",
+      "date": "2024-07",
+      "summary": "Python tool that pulls inventory, logs and command output from many devices with one command.",
+      "description": "A simple Python program that collects inventory, logs and command output from many devices over SSH with a single command. It also speeds up preventive-maintenance reporting.",
+      "technologies": [
+        "Python",
+        "SSH",
+        "Network automation"
+      ],
+      "thumbnail": "/uploads/projects/ssh-inventory-automation.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "Preventive maintenance meant logging in to every device by hand to collect inventory, logs and show-command output.",
+      "solutions": "A Python script that connects over SSH, runs the same command set on each device and saves the output.",
+      "results": "Data from many devices is collected with a single command, which shortens preventive-maintenance reporting.",
+      "featured": true,
+      "status": "published",
+      "order": 3
+    },
+    {
+      "id": "lab-sd-wan-ipsec-bgp",
+      "slug": "lab-sd-wan-ipsec-bgp",
+      "title": "SD-WAN, IPsec & BGP fundamentals",
+      "category": "sd-wan-vpn",
+      "date": "2024-06",
+      "summary": "Four branch offices over public internet with IPsec tunnels, BGP routing and SD-WAN path selection.",
+      "description": "Lab for SD-WAN, IPsec and BGP using MikroTik RouterOS 7 and FortiGate 7.0.11. Four branch offices connect to head office over the public internet through IPsec tunnels, BGP handles dynamic routing, and SD-WAN rules optimise the path traffic takes between branches and head office.",
+      "technologies": [
+        "FortiGate 7.0",
+        "MikroTik RouterOS 7",
+        "SD-WAN",
+        "IPsec",
+        "BGP"
+      ],
+      "thumbnail": "/uploads/projects/lab-sdwan-ipsec-bgp.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 4
+    },
+    {
+      "id": "lab-sd-wan-ipsec-static",
+      "slug": "lab-sd-wan-ipsec-static",
+      "title": "SD-WAN & IPsec with static routing",
+      "category": "sd-wan-vpn",
+      "date": "2024-06",
+      "summary": "The same four-branch topology as the BGP lab, built first with static routing.",
+      "description": "Lab for SD-WAN and IPsec implementation using static routing. Four branch offices connect to head office over the public internet through IPsec tunnels, and SD-WAN rules steer traffic across the available paths.",
+      "technologies": [
+        "FortiGate",
+        "SD-WAN",
+        "IPsec",
+        "Static routing"
+      ],
+      "thumbnail": "/uploads/projects/lab-sdwan-ipsec-fundamentals.webp",
+      "gallery": [],
+      "projectUrl": "https://drive.google.com/drive/folders/1qK5fmdSoe_BQh04wTL86fOA194ooMOEw?usp=sharing",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 5
+    },
+    {
+      "id": "lab-glsb-fortiadc",
+      "slug": "lab-glsb-fortiadc",
+      "title": "Global server load balancing with FortiADC",
+      "category": "network-security",
+      "date": "2024-03",
+      "summary": "FortiADC GSLB in front of two Ubuntu web servers, rehearsing a real customer deployment.",
+      "description": "Lab for FortiADC load balancing using FortiADC VM, FortiGate VM and Ubuntu web servers. Built to rehearse a real customer deployment with two backend servers behind global server load balancing.",
+      "technologies": [
+        "FortiADC",
+        "FortiGate VM",
+        "Ubuntu",
+        "GSLB"
+      ],
+      "thumbnail": "/uploads/projects/lab-glsb-fortiadc.webp",
+      "gallery": [
+        "/uploads/projects/lab-glsb-fortiadc-2.webp"
+      ],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 6
+    },
+    {
+      "id": "fortigate-hardening-talk",
+      "slug": "fortigate-hardening-talk",
+      "title": "Knowledge sharing: basic FortiGate hardening",
+      "category": "network-security",
+      "date": "2024-07",
+      "summary": "Handover material walking new engineers through hardening FortiGate policies.",
+      "description": "Slides on hardening FortiGate policies step by step, written for new engineers taking over an environment during handover.",
+      "technologies": [
+        "FortiGate",
+        "Hardening"
+      ],
+      "thumbnail": "/uploads/projects/fortigate-hardening-talk.webp",
+      "gallery": [],
+      "projectUrl": "https://www.canva.com/design/DAGK7fPZMhY/SH6C-x_Vt273UHuicu14Hg/view?utm_content=DAGK7fPZMhY&utm_campaign=designshare&utm_medium=link&utm_source=editor",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 7
+    },
+    {
+      "id": "lab-3-tier-enterprise",
+      "slug": "lab-3-tier-enterprise",
+      "title": "Three-tier enterprise network",
+      "category": "enterprise-network",
+      "date": "2024-04",
+      "summary": "Core, distribution and access layers with LACP, OSPF, VLANs, DHCP and DNS.",
+      "description": "Lab for a three-tier enterprise network with L2/L3 switches, applying LACP, OSPF routing, VLANs, switching, and DHCP and DNS servers.",
+      "technologies": [
+        "Cisco",
+        "LACP",
+        "OSPF",
+        "VLAN",
+        "DHCP",
+        "DNS"
+      ],
+      "thumbnail": "/uploads/projects/lab-3-tier-enterprise.webp",
+      "gallery": [],
+      "projectUrl": "https://drive.google.com/drive/folders/1qK5fmdSoe_BQh04wTL86fOA194ooMOEw?usp=sharing",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 8
+    },
+    {
+      "id": "lab-2-tier-fortiap",
+      "slug": "lab-2-tier-fortiap",
+      "title": "Two-tier campus with FortiAP",
+      "category": "enterprise-network",
+      "date": "2023-11",
+      "summary": "Cisco 9200 and FortiSwitch 101E with two SSIDs tagged to separate VLANs on FortiAP.",
+      "description": "Lab for a two-tier enterprise network using a Cisco 9200 switch, FortiSwitch 101E and FortiAP. Built to rehearse a real deployment with two SSIDs on separate VLANs tagged to the FortiAP.",
+      "technologies": [
+        "Cisco Catalyst 9200",
+        "FortiSwitch 101E",
+        "FortiAP",
+        "VLAN"
+      ],
+      "thumbnail": "/uploads/projects/lab-2-tier-fortiap.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 9
+    },
+    {
+      "id": "cisco-interface-report",
+      "slug": "cisco-interface-report",
+      "title": "Cisco interface report to Excel",
+      "category": "automation",
+      "date": "2024-07",
+      "summary": "Python script that scrapes Cisco interface status and writes it to an Excel workbook.",
+      "description": "A simple Python program that scrapes Cisco interface data and converts it into an Excel file.",
+      "technologies": [
+        "Python",
+        "Cisco IOS",
+        "Excel"
+      ],
+      "thumbnail": "/uploads/projects/cisco-interface-report.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 10
+    },
+    {
+      "id": "pm-report-generator",
+      "slug": "pm-report-generator",
+      "title": "Preventive maintenance report generator",
+      "category": "automation",
+      "date": "2024-03",
+      "summary": "Turns collected inventory, logs and config backups into a ready-to-send .docx report.",
+      "description": "A simple Python program that collects inventory, logs and configuration backups and turns them into a .docx report, speeding up preventive-maintenance reporting.",
+      "technologies": [
+        "Python",
+        "python-docx",
+        "Network automation"
+      ],
+      "thumbnail": "/uploads/projects/pm-report-generator.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 11
+    },
+    {
+      "id": "qos-pfsense-opnsense",
+      "slug": "qos-pfsense-opnsense",
+      "title": "QoS load balancing: pfSense vs OPNsense",
+      "category": "research",
+      "date": "2023-08",
+      "summary": "Undergraduate thesis comparing QoS of pfSense and OPNsense under load balancing, published in Media Informatika.",
+      "description": "Final-year research titled \"Analisis Perbandingan QoS pada pfSense dan OPNsense menggunakan Metode Load Balancing\", comparing quality-of-service results of the two firewalls under a load-balancing setup. The paper was published in the Media Informatika journal.",
+      "technologies": [
+        "pfSense",
+        "OPNsense",
+        "Load balancing",
+        "QoS"
+      ],
+      "thumbnail": "/uploads/projects/qos-pfsense-opnsense-journal.webp",
+      "gallery": [],
+      "projectUrl": "https://journal.likmi.ac.id/index.php/media-informatika/article/view/196/98",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 12
+    },
+    {
+      "id": "mobil-io-azure",
+      "slug": "mobil-io-azure",
+      "title": "Mobil.io: car price prediction on Azure",
+      "category": "research",
+      "date": "2022-08",
+      "summary": "Mobile app that recommends cars from a buyer's profile using a machine-learning model on Microsoft Azure.",
+      "description": "This growth in public interest has encouraged an increase in the car sales business with a competitive market. Every car sales showroom tries to increase their sales so that they are able to exist and compete with other competitors. One of the ways to attract buyers is by providing advertisements through digital media. Viewed from the customer's point of view, the provision of advertising by market players also presents its own problem, namely too much information on offers circulating. This will make it difficult for customers to decide on a suitable car. Instead of receiving random product offers, customers can be provided with personalized offers or recommendations. Personalization of car recommendations can be done by utilizing some data from the profile of prospective buyers, such as age, gender, and income. Through machine learning modeling, these variables can be used as predictor variables to be able to predict cars with relevant prices to offer. This project aims to build a mobile-based application that presents personalized cars based on the predictions of machine learning models. The application that is built is expected to be a solution that makes it easier for prospective buyers to choose a car.",
+      "technologies": [
+        "Microsoft Azure",
+        "Machine learning",
+        "Mobile app"
+      ],
+      "thumbnail": "/uploads/projects/mobil-io-azure.webp",
+      "gallery": [],
+      "projectUrl": "https://repository.ittelkom-pwt.ac.id/7840/",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 13
+    },
+    {
+      "id": "home-sweet-home-ar",
+      "slug": "home-sweet-home-ar",
+      "title": "Home Sweet Home: Let's Decorate (AR)",
+      "category": "research",
+      "date": "2022-11",
+      "summary": "PKM-KC 2022 augmented-reality app built in Unity; funded and registered for copyright (HKI).",
+      "description": "PKM 2022 project: an augmented-reality app built with Unity and 3D model assets. Furniture is rendered live through the phone's rear camera so objects look like they are really in the room. The project received PKM-KC funding and a copyright registration (HKI).",
+      "technologies": [
+        "Unity",
+        "Augmented reality"
+      ],
+      "thumbnail": "/uploads/projects/home-sweet-home-hki.webp",
+      "gallery": [],
+      "projectUrl": "https://drive.google.com/drive/folders/1WElcgBpNQBa5dXAow__D9iMPmcKL-npp?usp=sharing",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 14
+    }
+  ]
+}

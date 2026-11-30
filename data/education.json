@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "it-telkom-purwokerto",
+      "institution": "Institut Teknologi Telkom Purwokerto",
+      "degree": "Bachelor's degree",
+      "major": "Informatics Engineering",
+      "startYear": "2019",
+      "graduationYear": "2023",
+      "location": "Purwokerto, Indonesia",
+      "description": "Thesis: comparative QoS analysis of pfSense and OPNsense using load balancing, published in Media Informatika.",
+      "order": 1
+    },
+    {
+      "id": "smkn-1-sragi",
+      "institution": "SMK Negeri 1 Sragi",
+      "degree": "Vocational high school",
+      "major": "Computer Engineering",
+      "startYear": "",
+      "graduationYear": "2019",
+      "location": "Pekalongan, Indonesia",
+      "description": "",
+      "order": 2
+    }
+  ]
+}
