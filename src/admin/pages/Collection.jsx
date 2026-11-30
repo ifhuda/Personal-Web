@@ -22,7 +22,7 @@ function ItemEditor({ config, data, item, isNew, onClose }) {
     if (isNew) {
       if ("slug" in v && !v.slug) v.slug = slugify(v.title || "");
       const base = v.slug || slugify(config.idFrom(v));
-      let id = base || `item-${Date.now()}`;
+      let id = base || `item-${data[config.list].length + 1}`;
       let n = 2;
       while (data[config.list].some((x) => x.id === id)) id = `${base}-${n++}`;
       v.id = id;
@@ -133,7 +133,13 @@ export default function Collection({ config, extra }) {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState({});
   const [page, setPage] = useState(1);
-  const [editing, setEditing] = useState(null); // { item, isNew }
+  // Quick actions link here with ?new=1 to open the "add" form directly.
+  const [params, setParams] = useSearchParams();
+  const newItem = () => ({ item: { ...config.newItem(data), order: 1 }, isNew: true });
+  const [editing, setEditing] = useState(() => (params.get("new") ? newItem() : null)); // { item, isNew }
+  useEffect(() => {
+    if (params.get("new")) setParams({}, { replace: true });
+  }, [params, setParams]);
   const [order, setOrder] = useState(null); // ids while reordering
   const [savingOrder, setSavingOrder] = useState(false);
 
@@ -203,17 +209,7 @@ export default function Collection({ config, extra }) {
     }
   };
 
-  const add = () => setEditing({ item: { ...config.newItem(data), order: 1 }, isNew: true });
-
-  // Quick actions link here with ?new=1 to open the "add" form directly.
-  const [params, setParams] = useSearchParams();
-  useEffect(() => {
-    if (params.get("new")) {
-      setParams({}, { replace: true });
-      add();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params]);
+  const add = () => setEditing(newItem());
 
   return (
     <div>
@@ -246,7 +242,7 @@ export default function Collection({ config, extra }) {
                   setPage(1);
                 }}
                 placeholder={`Search ${config.title.toLowerCase()}`}
-                className="w-full rounded border border-line bg-abyss py-2 pl-9 pr-3 text-sm focus:border-signal focus:outline-none"
+                className="w-full rounded border border-line bg-abyss py-2 pl-9 pr-3 text-sm focus:border-signal focus:outline-hidden"
               />
             </label>
             {(config.filters?.(data) || []).map((f) => (

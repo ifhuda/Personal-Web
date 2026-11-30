@@ -177,7 +177,7 @@ const local = {
     const out = [];
     for (const kind of UPLOAD_KINDS) {
       const dir = path.join(ROOT, "public/uploads", kind);
-      let names = [];
+      let names;
       try {
         names = await readdir(dir);
       } catch {

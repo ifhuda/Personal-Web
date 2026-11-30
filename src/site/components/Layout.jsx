@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useContent } from "../content.js";
@@ -14,9 +14,17 @@ const NAV = [
   { href: "/#contact", label: "Contact", section: "contact" },
 ];
 
+// The theme lives on <html data-theme>, set before paint by /theme.js.
+// Read it as an external store so server and first client render agree (null).
+function subscribeTheme(onChange) {
+  const obs = new MutationObserver(onChange);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => obs.disconnect();
+}
+const readTheme = () => document.documentElement.getAttribute("data-theme");
+
 function ThemeToggle() {
-  const [theme, setTheme] = useState(null);
-  useEffect(() => setTheme(document.documentElement.getAttribute("data-theme")), []);
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => null);
   const next = theme === "light" ? "dark" : "light";
   const toggle = () => {
     document.documentElement.setAttribute("data-theme", next);
@@ -25,7 +33,6 @@ function ThemeToggle() {
     } catch {
       /* storage unavailable: theme still applies for this visit */
     }
-    setTheme(next);
   };
   return (
     <button
@@ -41,14 +48,17 @@ function ThemeToggle() {
 
 function SiteHeader() {
   const { profile, settings } = useContent();
-  const [open, setOpen] = useState(false);
+  // The mobile menu belongs to the address it was opened on, so following a link closes it.
   const location = useLocation();
-  useEffect(() => setOpen(false), [location.pathname, location.hash]);
+  const here = location.pathname + location.hash;
+  const [openAt, setOpenAt] = useState(null);
+  const open = openAt === here;
+  const setOpen = (v) => setOpenAt((cur) => ((typeof v === "function" ? v(cur === here) : v) ? here : null));
 
   const items = NAV.filter((n) => !n.section || settings.sections[n.section] !== false);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line/60 bg-abyss/85 backdrop-blur">
+    <header className="no-print sticky top-0 z-40 border-b border-line/60 bg-abyss/85 backdrop-blur-sm">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-panel focus:px-3 focus:py-2">
         Skip to content
       </a>

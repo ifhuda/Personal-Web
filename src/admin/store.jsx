@@ -17,8 +17,11 @@ export function AdminProvider({ children }) {
   const [files, setFiles] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const [lastSave, setLastSave] = useState(null);
+  // Latest files for commit() without re-creating it on every change.
   const filesRef = useRef(null);
-  filesRef.current = files;
+  useEffect(() => {
+    filesRef.current = files;
+  }, [files]);
 
   const applySession = useCallback((s) => {
     if (s?.authenticated) {
@@ -44,8 +47,15 @@ export function AdminProvider({ children }) {
 
   useEffect(() => {
     setUnauthenticatedHandler(() => applySession(null));
-    refreshSession();
-  }, [applySession, refreshSession]);
+    let alive = true;
+    api("auth/session").then(
+      (s) => alive && applySession(s),
+      () => alive && applySession(null)
+    );
+    return () => {
+      alive = false;
+    };
+  }, [applySession]);
 
   // Sign out automatically when the session cookie expires.
   useEffect(() => {
@@ -54,19 +64,26 @@ export function AdminProvider({ children }) {
     return () => clearTimeout(t);
   }, [session, refreshSession]);
 
-  const loadContent = useCallback(async () => {
-    setLoadError(null);
-    try {
-      const { files } = await api("content?file=all");
-      setFiles(files);
-    } catch (e) {
-      setLoadError(e.message);
-    }
-  }, []);
+  const fetchContent = useCallback(
+    () =>
+      api("content?file=all").then(
+        ({ files }) => {
+          filesRef.current = files;
+          setFiles(files);
+        },
+        (e) => setLoadError(e.message)
+      ),
+    []
+  );
 
   useEffect(() => {
-    if (status === "ready" && !files) loadContent();
-  }, [status, files, loadContent]);
+    if (status === "ready" && !files && !loadError) fetchContent();
+  }, [status, files, loadError, fetchContent]);
+
+  // Retry after a failed load (called from a button, so clearing the error here is fine).
+  const loadContent = useCallback(() => {
+    setLoadError(null);
+  }, []);
 
   const login = useCallback(
     async (username, password) => {

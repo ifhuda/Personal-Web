@@ -5,7 +5,7 @@
     var t = localStorage.getItem("theme") || d.getAttribute("data-default-theme") || "dark";
     if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     d.setAttribute("data-theme", t);
-  } catch (e) {
+  } catch {
     // storage blocked: keep the default theme
   }
 })();

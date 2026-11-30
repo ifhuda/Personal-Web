@@ -1,17 +1,18 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useSearchParams } from "react-router";
 import { useContent } from "../content.js";
 import { ProjectRow } from "../components/ProjectCard.jsx";
 
+const noopSubscribe = () => () => {};
+
 export default function Projects() {
   const { projects } = useContent();
   const [params, setParams] = useSearchParams();
-  // Start with "all" so the prerendered HTML and the first client render match; apply ?category after hydration.
-  const [active, setActive] = useState("all");
-  useEffect(() => {
-    const c = params.get("category");
-    setActive(c && projects.categories.some((x) => x.id === c) ? c : "all");
-  }, [params, projects.categories]);
+  // The prerendered HTML has no query string, so render "all" until hydration has finished,
+  // then follow ?category (useSyncExternalStore re-renders once the client snapshot differs).
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const requested = params.get("category");
+  const active = hydrated && projects.categories.some((x) => x.id === requested) ? requested : "all";
 
   const select = (id) => {
     setParams(id === "all" ? {} : { category: id }, { replace: true, preventScrollReset: true });

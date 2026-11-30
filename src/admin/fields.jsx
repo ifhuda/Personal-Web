@@ -4,20 +4,20 @@ import { mediaUrl, prepareFile, uploadFile } from "./api.js";
 import { useToast } from "./ui.jsx";
 
 const inputCls =
-  "w-full rounded border border-line bg-abyss px-3 py-2 text-sm text-mist placeholder:text-fog/60 focus:border-signal focus:outline-none aria-[invalid=true]:border-red-500";
+  "w-full rounded border border-line bg-abyss px-3 py-2 text-sm text-mist placeholder:text-fog/60 focus:border-signal focus:outline-hidden aria-[invalid=true]:border-red-500";
 
 /** Image that falls back to the repository copy when the file is uploaded but not deployed yet. */
 export function AdminImg({ src, alt = "", className = "" }) {
-  const [url, setUrl] = useState(src);
-  useEffect(() => setUrl(src), [src]);
+  const [failed, setFailed] = useState(null); // the src that failed to load from the site
   if (!src) return null;
+  const url = failed === src ? mediaUrl(src) : src;
   return (
     <img
       src={url}
       alt={alt}
       loading="lazy"
       className={className}
-      onError={() => url === src && src.startsWith("/uploads/") && setUrl(mediaUrl(src))}
+      onError={() => url === src && src.startsWith("/uploads/") && setFailed(src)}
     />
   );
 }

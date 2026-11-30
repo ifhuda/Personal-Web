@@ -23,8 +23,7 @@
 
 | Keputusan | Alasan |
 |---|---|
-| React 18 + Vite 5 + Tailwind 3 dipertahankan | Sesuai stack lama; Vite 4 sudah EOL sehingga naik ke 5 (perubahan minimal) |
-| `react-router` 7 & `zod` 4 (major terbaru) | Versi sebelumnya punya advisory keamanan (`npm audit --omit=dev` → 0 vulnerabilities). Kode ditulis ulang, jadi tidak ada migrasi API lama yang berisiko |
+| React 19, react-router 8, Vite 8, Tailwind 4, zod 4, lucide 1, ESLint 10, Node 26 | Versi stabil terbaru (upgrade November 2026). `npm audit` → 0 vulnerabilities, termasuk dependency build. Lihat §7 |
 | Prerender sendiri (`renderToString` + `StaticRouter`) alih-alih framework SSG | 30 baris skrip, tanpa dependency baru, kompatibel penuh dengan Vite |
 | Konten di-bundle saat build via `virtual:content` | Tidak ada fetch runtime; project berstatus draft dibuang di tahap ini sehingga tidak pernah sampai ke browser |
 | Build site & admin terpisah | Pengunjung tidak mengunduh satu byte pun kode admin (site 80 KB gzip, admin 141 KB hanya di `/admin`) |
@@ -95,3 +94,23 @@
 - Sertifikasi Fortinet FCSS, FCP, FCA dan FCF (berlaku s.d. Juni 2027) ditambahkan sebagai sertifikasi utama (`featured`). BNSP CNA dan tiga sertifikat ID-Networkers yang sudah kedaluwarsa dihapus; versi lamanya tetap ada di riwayat git.
 - Proyek "SD-WAN over IPsec" diperkaya dari deck dokumentasi (requirement, solusi, galeri slide, tautan PDF).
 - Kode beranda dipecah per section di `src/site/sections/`; urutan dan visibilitas diatur di `pages/Home.jsx` + Website settings.
+
+## 7. Upgrade dependency (November 2026)
+
+| Paket | Sebelum | Sesudah | Catatan migrasi |
+|---|---|---|---|
+| Node.js | 22.x | 26.x | `engines` di package.json; samakan Vercel → Settings → Node.js Version |
+| react / react-dom | 18.3 | 19.3 | Tanpa perubahan API; react-dom 19 lebih besar (±66 KB gzip) |
+| react-router | 7.18 | 8.5 | API yang dipakai tidak berubah |
+| vite / @vitejs/plugin-react | 5.4 / 4.7 | 8.4 / 6.3 | `import.meta.dirname` menggantikan `__dirname` |
+| tailwindcss | 3.4 | 4.3 | Konfigurasi pindah ke CSS (`@theme`, `@utility`) di `src/styles/site.css`; `tailwind.config.js` & `postcss.config.js` dihapus |
+| lucide-react | 0.460 | 1.84 | Ikon brand dihapus upstream → `src/site/components/BrandIcons.jsx` |
+| eslint | 8 | 10 | Flat config `eslint.config.js`; aturan React Hooks 7 (React Compiler-aware) |
+| zod, @fontsource | terbaru | terbaru | — |
+
+Perubahan kode karena aturan lint baru (tanpa mematikan aturan): `setState` di dalam effect diganti
+state turunan / `useSyncExternalStore` (tema, deteksi hydration) / update setelah `await`; akses `ref`
+saat render dipindah ke effect atau `useMemo`. Hasilnya lebih sedikit render ganda.
+
+Library dipisah ke chunk `vendor` dan `icons` agar update konten dari CMS hanya membuat pengunjung
+mengunduh ulang chunk aplikasi (±21 KB gzip); React tetap ter-cache.

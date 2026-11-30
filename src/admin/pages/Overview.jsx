@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ExternalLink, Plus, RefreshCw } from "lucide-react";
 import { api } from "../api.js";
@@ -17,24 +17,29 @@ export default function Overview() {
   const { files, session, lastSave } = useAdmin();
   const [history, setHistory] = useState(null);
   const [error, setError] = useState(null);
+  const [tick, setTick] = useState(0); // bump to reload
+  const load = () => setTick((n) => n + 1);
 
-  const load = useCallback(async () => {
-    setError(null);
-    try {
-      setHistory(await api("overview"));
-    } catch (e) {
-      setError(e.message);
-    }
-  }, []);
   useEffect(() => {
-    load();
-  }, [load, lastSave]);
+    let alive = true;
+    api("overview").then(
+      (h) => {
+        if (!alive) return;
+        setHistory(h);
+        setError(null);
+      },
+      (e) => alive && setError(e.message)
+    );
+    return () => {
+      alive = false;
+    };
+  }, [lastSave, tick]);
   // Poll while a deployment is running.
   useEffect(() => {
     if (history?.deploy?.state !== "pending") return;
-    const t = setInterval(load, 15000);
+    const t = setInterval(() => setTick((n) => n + 1), 15000);
     return () => clearInterval(t);
-  }, [history, load]);
+  }, [history]);
 
   const p = files.projects.data.items;
   const stats = [

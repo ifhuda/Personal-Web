@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Github, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
+import { Github } from "../../site/components/BrandIcons.jsx";
 import { useAdmin } from "../store.jsx";
 import { Button } from "../ui.jsx";
 
@@ -51,13 +52,13 @@ export default function Login() {
               <label htmlFor="username" className="mb-1.5 block text-sm font-medium">
                 Username
               </label>
-              <input id="username" name="username" autoComplete="username" required className="w-full rounded border border-line bg-abyss px-3 py-2.5 text-sm focus:border-signal focus:outline-none" />
+              <input id="username" name="username" autoComplete="username" required className="w-full rounded border border-line bg-abyss px-3 py-2.5 text-sm focus:border-signal focus:outline-hidden" />
             </div>
             <div>
               <label htmlFor="password" className="mb-1.5 block text-sm font-medium">
                 Password
               </label>
-              <input id="password" name="password" type="password" autoComplete="current-password" required className="w-full rounded border border-line bg-abyss px-3 py-2.5 text-sm focus:border-signal focus:outline-none" />
+              <input id="password" name="password" type="password" autoComplete="current-password" required className="w-full rounded border border-line bg-abyss px-3 py-2.5 text-sm focus:border-signal focus:outline-hidden" />
             </div>
             <Button type="submit" variant="primary" loading={busy} className="w-full">
               Sign in
