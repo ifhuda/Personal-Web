@@ -19,110 +19,13 @@
     {
       "id": "research",
       "name": "Research & academic"
+    },
+    {
+      "id": "web-apps",
+      "name": "Web applications"
     }
   ],
   "items": [
-    {
-      "id": "lab-advpn-sd-wan",
-      "slug": "lab-advpn-sd-wan",
-      "title": "ADVPN SD-WAN lab",
-      "category": "sd-wan-vpn",
-      "date": "2024-04",
-      "summary": "Hub-and-spoke FortiGate SD-WAN with ADVPN shortcuts between branches, routed over BGP.",
-      "description": "Lab for Auto-Discovery VPN (ADVPN) on top of FortiGate SD-WAN. Branch FortiGates connect to the hub over IPsec overlays and learn routes through BGP; when two branches need to talk, ADVPN builds a direct shortcut tunnel between them instead of hair-pinning traffic through the hub. The topology also includes cloud breakout paths to Azure and Google Cloud.",
-      "technologies": [
-        "FortiGate",
-        "ADVPN",
-        "SD-WAN",
-        "IPsec",
-        "BGP",
-        "GNS3"
-      ],
-      "thumbnail": "/uploads/projects/lab-advpn-sdwan.webp",
-      "gallery": [],
-      "projectUrl": "",
-      "githubUrl": "",
-      "challenges": "",
-      "solutions": "",
-      "results": "",
-      "featured": true,
-      "status": "published",
-      "order": 2
-    },
-    {
-      "id": "lab-fortigate-ha",
-      "slug": "lab-fortigate-ha",
-      "title": "FortiGate HA swing test (active-passive)",
-      "category": "network-security",
-      "date": "2024-06",
-      "summary": "Active-passive FortiGate cluster built to rehearse failover before touching a production pair.",
-      "description": "Lab built to understand how FortiGate High Availability behaves in practice: cluster formation, session sync and what actually happens to traffic during a failover swing.",
-      "technologies": [
-        "FortiGate",
-        "FGCP",
-        "High Availability"
-      ],
-      "thumbnail": "/uploads/projects/lab-fortigate-ha.webp",
-      "gallery": [],
-      "projectUrl": "",
-      "githubUrl": "",
-      "challenges": "",
-      "solutions": "",
-      "results": "",
-      "featured": false,
-      "status": "published",
-      "order": 4
-    },
-    {
-      "id": "ssh-inventory-automation",
-      "slug": "ssh-inventory-automation",
-      "title": "Inventory collection over SSH",
-      "category": "automation",
-      "date": "2024-07",
-      "summary": "Python tool that pulls inventory, logs and command output from many devices with one command.",
-      "description": "A simple Python program that collects inventory, logs and command output from many devices over SSH with a single command. It also speeds up preventive-maintenance reporting.",
-      "technologies": [
-        "Python",
-        "SSH",
-        "Network automation"
-      ],
-      "thumbnail": "/uploads/projects/ssh-inventory-automation.webp",
-      "gallery": [],
-      "projectUrl": "",
-      "githubUrl": "",
-      "challenges": "Preventive maintenance meant logging in to every device by hand to collect inventory, logs and show-command output.",
-      "solutions": "A Python script that connects over SSH, runs the same command set on each device and saves the output.",
-      "results": "Data from many devices is collected with a single command, which shortens preventive-maintenance reporting.",
-      "featured": true,
-      "status": "published",
-      "order": 3
-    },
-    {
-      "id": "lab-sd-wan-ipsec-bgp",
-      "slug": "lab-sd-wan-ipsec-bgp",
-      "title": "SD-WAN, IPsec & BGP fundamentals",
-      "category": "sd-wan-vpn",
-      "date": "2024-06",
-      "summary": "Four branch offices over public internet with IPsec tunnels, BGP routing and SD-WAN path selection.",
-      "description": "Lab for SD-WAN, IPsec and BGP using MikroTik RouterOS 7 and FortiGate 7.0.11. Four branch offices connect to head office over the public internet through IPsec tunnels, BGP handles dynamic routing, and SD-WAN rules optimise the path traffic takes between branches and head office.",
-      "technologies": [
-        "FortiGate 7.0",
-        "MikroTik RouterOS 7",
-        "SD-WAN",
-        "IPsec",
-        "BGP"
-      ],
-      "thumbnail": "/uploads/projects/lab-sdwan-ipsec-bgp.webp",
-      "gallery": [],
-      "projectUrl": "",
-      "githubUrl": "",
-      "challenges": "",
-      "solutions": "",
-      "results": "",
-      "featured": false,
-      "status": "published",
-      "order": 5
-    },
     {
       "id": "lab-sd-wan-ipsec-static",
       "slug": "lab-sd-wan-ipsec-static",
@@ -160,6 +63,161 @@
       "order": 1
     },
     {
+      "id": "fortigate-network-management-suite",
+      "slug": "fortigate-network-management-suite",
+      "title": "FortiGate Network Management Suite",
+      "category": "automation",
+      "date": "2026-11",
+      "summary": "Web toolkit for daily FortiGate work: audit configuration backups, convert configs between vendors, and generate or bulk-edit CLI — two earlier tools merged into one platform.",
+      "description": "A single web platform that brings together my FortiGate audit dashboard and my multi-vendor config converter.\n\n- Config audit: upload a FortiGate backup to get inventory tables with search, filters and sorting, plus Excel and JSON export\n- Config viewer and splitter: raw, tree and JSON views, and splitting a backup into sections\n- Multi-vendor converter covering six vendor formats, including BGP groups\n- User and address generators (manual, random, Excel and LDAP sources)\n- Reference finder, policy interface replacer, address-group resolver, static-route and SD-WAN rule replacers\n\nThe interface is built with Next.js and the processing engine runs as a Python (FastAPI) function on Vercel. It is stateless: the configuration being worked on stays in the browser and is sent only with each request, so nothing is stored on the server.",
+      "challenges": "- Two separate tools (a Streamlit audit dashboard and a FastAPI converter) with duplicated code\n- Streamlit cannot run on Vercel\n- Firewall backups are sensitive and must not be kept on a server\n- Vercel limits request bodies to about 4.5 MB, while large backups are bigger",
+      "solutions": "- Rebuilt the interface in Next.js and kept the proven Python engine as a Vercel function\n- Stateless processing: configs live in browser memory and are never written to disk\n- Requests and responses compressed with gzip, with size limits on decompression\n- Fixed bugs found during the merge, including bulk replacers that changed every policy when none was selected, and admin-down interfaces reported as up",
+      "results": "72 automated tests (unit, API and regression parity with the original apps) and 13 end-to-end browser scenarios pass. A synthetic 9 MB backup with 12,000 policies is processed in under 4 seconds in local testing.",
+      "technologies": [
+        "Next.js",
+        "FastAPI",
+        "Python",
+        "Vercel",
+        "FortiOS"
+      ],
+      "thumbnail": "/uploads/projects/fortigate-nms-cover.webp",
+      "gallery": [],
+      "projectUrl": "https://tools.gaptech.cloud",
+      "githubUrl": "",
+      "featured": true,
+      "status": "published",
+      "order": 2
+    },
+    {
+      "id": "lab-advpn-sd-wan",
+      "slug": "lab-advpn-sd-wan",
+      "title": "ADVPN SD-WAN lab",
+      "category": "sd-wan-vpn",
+      "date": "2024-04",
+      "summary": "Hub-and-spoke FortiGate SD-WAN with ADVPN shortcuts between branches, routed over BGP.",
+      "description": "Lab for Auto-Discovery VPN (ADVPN) on top of FortiGate SD-WAN. Branch FortiGates connect to the hub over IPsec overlays and learn routes through BGP; when two branches need to talk, ADVPN builds a direct shortcut tunnel between them instead of hair-pinning traffic through the hub. The topology also includes cloud breakout paths to Azure and Google Cloud.",
+      "technologies": [
+        "FortiGate",
+        "ADVPN",
+        "SD-WAN",
+        "IPsec",
+        "BGP",
+        "GNS3"
+      ],
+      "thumbnail": "/uploads/projects/lab-advpn-sdwan.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": true,
+      "status": "published",
+      "order": 3
+    },
+    {
+      "id": "ssh-inventory-automation",
+      "slug": "ssh-inventory-automation",
+      "title": "Inventory collection over SSH",
+      "category": "automation",
+      "date": "2024-07",
+      "summary": "Python tool that pulls inventory, logs and command output from many devices with one command.",
+      "description": "A simple Python program that collects inventory, logs and command output from many devices over SSH with a single command. It also speeds up preventive-maintenance reporting.",
+      "technologies": [
+        "Python",
+        "SSH",
+        "Network automation"
+      ],
+      "thumbnail": "/uploads/projects/ssh-inventory-automation.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "Preventive maintenance meant logging in to every device by hand to collect inventory, logs and show-command output.",
+      "solutions": "A Python script that connects over SSH, runs the same command set on each device and saves the output.",
+      "results": "Data from many devices is collected with a single command, which shortens preventive-maintenance reporting.",
+      "featured": true,
+      "status": "published",
+      "order": 4
+    },
+    {
+      "id": "posdana",
+      "slug": "posdana",
+      "title": "PosDana: personal finance tracker",
+      "category": "web-apps",
+      "date": "",
+      "summary": "Web app for recording income and expenses across cash, e-wallets and bank accounts, with reports, Excel and PDF export, and peer-to-peer sync. Data stays on the device.",
+      "description": "PosDana is a personal finance tracker in Indonesian that keeps every transaction in a database on the user's own device, with no account or server needed.\n\n- Dashboard with total income, spending and balance, balances per wallet, a 14-day trend chart and spending by category\n- Filters by type, category, wallet and period\n- Daily, weekly and monthly reports, exportable to Excel and PDF\n- Custom wallets and categories, and an optional balance reset on a set date or every month\n- Import from Excel or CSV and export of all data\n- Device-to-device sync between invited users: peer-to-peer and encrypted, without a server",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "technologies": [
+        "Web application",
+        "On-device storage",
+        "Peer-to-peer sync",
+        "Excel & PDF export"
+      ],
+      "thumbnail": "/uploads/projects/posdana-dashboard.webp",
+      "gallery": [
+        "/uploads/projects/posdana-reports.webp",
+        "/uploads/projects/posdana-settings.webp"
+      ],
+      "projectUrl": "https://posdana.online",
+      "githubUrl": "",
+      "featured": false,
+      "status": "published",
+      "order": 5
+    },
+    {
+      "id": "lab-fortigate-ha",
+      "slug": "lab-fortigate-ha",
+      "title": "FortiGate HA swing test (active-passive)",
+      "category": "network-security",
+      "date": "2024-06",
+      "summary": "Active-passive FortiGate cluster built to rehearse failover before touching a production pair.",
+      "description": "Lab built to understand how FortiGate High Availability behaves in practice: cluster formation, session sync and what actually happens to traffic during a failover swing.",
+      "technologies": [
+        "FortiGate",
+        "FGCP",
+        "High Availability"
+      ],
+      "thumbnail": "/uploads/projects/lab-fortigate-ha.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 6
+    },
+    {
+      "id": "lab-sd-wan-ipsec-bgp",
+      "slug": "lab-sd-wan-ipsec-bgp",
+      "title": "SD-WAN, IPsec & BGP fundamentals",
+      "category": "sd-wan-vpn",
+      "date": "2024-06",
+      "summary": "Four branch offices over public internet with IPsec tunnels, BGP routing and SD-WAN path selection.",
+      "description": "Lab for SD-WAN, IPsec and BGP using MikroTik RouterOS 7 and FortiGate 7.0.11. Four branch offices connect to head office over the public internet through IPsec tunnels, BGP handles dynamic routing, and SD-WAN rules optimise the path traffic takes between branches and head office.",
+      "technologies": [
+        "FortiGate 7.0",
+        "MikroTik RouterOS 7",
+        "SD-WAN",
+        "IPsec",
+        "BGP"
+      ],
+      "thumbnail": "/uploads/projects/lab-sdwan-ipsec-bgp.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "challenges": "",
+      "solutions": "",
+      "results": "",
+      "featured": false,
+      "status": "published",
+      "order": 7
+    },
+    {
       "id": "lab-glsb-fortiadc",
       "slug": "lab-glsb-fortiadc",
       "title": "Global server load balancing with FortiADC",
@@ -184,7 +242,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 6
+      "order": 8
     },
     {
       "id": "fortigate-hardening-talk",
@@ -207,7 +265,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 7
+      "order": 9
     },
     {
       "id": "lab-3-tier-enterprise",
@@ -234,7 +292,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 8
+      "order": 10
     },
     {
       "id": "lab-2-tier-fortiap",
@@ -259,7 +317,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 9
+      "order": 11
     },
     {
       "id": "cisco-interface-report",
@@ -283,7 +341,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 10
+      "order": 12
     },
     {
       "id": "pm-report-generator",
@@ -307,7 +365,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 11
+      "order": 13
     },
     {
       "id": "qos-pfsense-opnsense",
@@ -332,7 +390,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 12
+      "order": 14
     },
     {
       "id": "mobil-io-azure",
@@ -356,7 +414,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 13
+      "order": 15
     },
     {
       "id": "home-sweet-home-ar",
@@ -379,7 +437,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 14
+      "order": 16
     }
   ]
 }

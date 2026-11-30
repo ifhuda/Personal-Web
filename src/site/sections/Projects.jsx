@@ -11,7 +11,7 @@ export default function Projects() {
   if (!lead) return null;
 
   return (
-    <Section id="projects" title="Selected projects" intro="Lab builds and documented designs. Labs are where a design gets tested before production.">
+    <Section id="projects" title="Selected projects" intro="Lab builds, documented designs and the tools I build for my own network work.">
       <FeaturedProject project={lead} categoryName={catName(lead.category)} />
       <div className="mt-12">
         {rest.slice(0, 3).map((p) => (
