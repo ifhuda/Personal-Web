@@ -14,10 +14,12 @@ export default function Experience() {
             />
             <p className="text-sm text-fog">{formatPeriod(e.startDate, e.endDate)}</p>
             <h3 className="type-heading mt-1 text-lg">{e.position}</h3>
-            <p className="text-fog">
-              {e.company}
-              {e.employmentType && <span> ({e.employmentType.toLowerCase()})</span>}
-            </p>
+            {(e.company || e.employmentType) && (
+              <p className="text-fog">
+                {e.company}
+                {e.employmentType && <span>{e.company ? ` (${e.employmentType.toLowerCase()})` : e.employmentType}</span>}
+              </p>
+            )}
             {e.summary && <p className="mt-4 max-w-prose">{e.summary}</p>}
             {e.responsibilities.length > 0 && (
               <ul className="mt-4 max-w-prose list-disc space-y-1.5 pl-5 text-sm text-fog marker:text-line">

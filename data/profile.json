@@ -2,13 +2,13 @@
   "name": "Ahmad Saiful Huda",
   "title": "Network Security Engineer",
   "headline": "I design and implement secure enterprise networks: FortiGate firewalls, WAF, SD-WAN, and the migrations between them.",
-  "intro": "Network security engineer at PT Raksha Nawasena Arutala, Jakarta. I take projects from implementation plan to handover — firewall and WAF deployments, SD-WAN, and cross-vendor migrations with minimal downtime.",
-  "about": "I graduated in Informatics Engineering from Institut Teknologi Telkom Purwokerto and have worked in network security since 2023: first as a freelance network engineer and, since February 2025, at PT Raksha Nawasena Arutala.\n\nMy work covers enterprise and government environments — firewall and web application firewall deployments, SD-WAN, network segmentation and migrations, including Palo Alto to FortiGate and Sophos to Fortinet. I write the implementation plan, install and configure the devices, validate security and performance, and stay on for post-implementation support.\n\nOutside client work I build labs to test designs before they reach production, and write small Python tools that take the repetition out of preventive maintenance.",
+  "intro": "Network security engineer based in Jakarta. I take projects from implementation plan to handover — firewall and WAF deployments, SD-WAN, and cross-vendor migrations with minimal downtime.",
+  "about": "I graduated in Informatics Engineering from Institut Teknologi Telkom Purwokerto and have worked in network security since 2023: first as a freelance network engineer and, since February 2025, in a full-time network security engineering role.\n\nMy work covers enterprise and government environments — firewall and web application firewall deployments, SD-WAN, network segmentation and migrations, including Palo Alto to FortiGate and Sophos to Fortinet. I write the implementation plan, install and configure the devices, validate security and performance, and stay on for post-implementation support.\n\nOutside client work I build labs to test designs before they reach production, and write small Python tools that take the repetition out of preventive maintenance.",
   "location": "Jakarta, Indonesia",
   "photo": "/uploads/profile/ahmad-saiful-huda.webp",
   "availability": {
     "status": "limited",
-    "label": "Network Security Engineer at PT Raksha Nawasena Arutala"
+    "label": "Based in Jakarta, Indonesia"
   },
   "focus": [
     "Firewall & WAF implementation",
@@ -27,8 +27,8 @@
   ],
   "contact": {
     "email": "saifulhuda020@gmail.com",
-    "phone": "+62 852 2909 8083",
-    "whatsapp": "6285229098083",
+    "phone": "",
+    "whatsapp": "",
     "location": "Jakarta, Indonesia"
   },
   "socials": [

@@ -139,7 +139,7 @@ export const projectsSchema = z
 /* ---------- experience ---------- */
 export const experienceItemSchema = z.object({
   id,
-  company: required(120, "Company"),
+  company: text(120), // optional: leave empty to keep the employer private
   position: required(120, "Position"),
   location: text(100),
   employmentType: text(40),
@@ -209,7 +209,8 @@ export const certificationsSchema = z
 /* ---------- client work ---------- */
 export const clientItemSchema = z.object({
   id,
-  client: required(140, "Client"),
+  client: required(140, "Client"), // shown publicly: use an industry, not a company name, unless allowed
+  segment: text(80),
   work: required(400, "What you did"),
   type: text(60),
   technologies: list(text(50), 20),

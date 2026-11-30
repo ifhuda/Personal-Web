@@ -21,7 +21,7 @@ export default function Resume() {
           <h1 className="type-display text-[clamp(2.2rem,5vw,3.6rem)]">{profile.name}</h1>
           <p className="type-heading mt-3 text-lg text-signal">{profile.title}</p>
           <p className="mt-3 text-sm text-fog">
-            {[profile.contact.location, profile.contact.email, profile.contact.phone].filter(Boolean).join("   /   ")}
+            {[profile.contact.location, profile.contact.email].filter(Boolean).join("   /   ")}
           </p>
         </div>
         <div className="no-print flex gap-2">
@@ -47,7 +47,7 @@ export default function Resume() {
               <li key={e.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <h3 className="font-medium">
-                    {e.position}, {e.company}
+                    {[e.position, e.company].filter(Boolean).join(", ")}
                   </h3>
                   <p className="text-sm text-fog">{formatPeriod(e.startDate, e.endDate)}</p>
                 </div>
@@ -67,7 +67,10 @@ export default function Resume() {
             <ul className="space-y-2 text-sm">
               {clients.map((c) => (
                 <li key={c.id}>
-                  <span className="font-medium">{c.client}</span>
+                  <span className="font-medium">
+                    {c.client}
+                    {c.segment && ` (${c.segment.toLowerCase()})`}
+                  </span>
                   <span className="text-fog"> — {c.work}</span>
                 </li>
               ))}
