@@ -23,6 +23,10 @@
     {
       "id": "web-apps",
       "name": "Web applications"
+    },
+    {
+      "id": "isp-access",
+      "name": "ISP & access networks"
     }
   ],
   "items": [
@@ -140,6 +144,33 @@
       "order": 4
     },
     {
+      "id": "rt-rw-net-home-base",
+      "slug": "rt-rw-net-home-base",
+      "title": "Neighbourhood ISP (RT/RW Net)",
+      "category": "isp-access",
+      "date": "2020-02",
+      "summary": "Community internet service I built and run in my home town: dual-ISP firewall, PPPoE subscriber access, outdoor Wi-Fi with separate public and private VLANs, and a NAS in a DMZ.",
+      "description": "A small internet service provider for my neighbourhood (an RT/RW Net) that I designed, built and have operated on the side since 2020. Installation, configuration, monitoring and troubleshooting are all done by me.\n\n- Two internet uplinks (ISP 1 and ISP 2) terminate on the firewall as WAN1 and WAN2\n- A PPPoE server behind the firewall authenticates every subscriber with its own account\n- Two distribution areas, each with a switch feeding an outdoor access point and wired PPPoE subscribers\n- The outdoor access points broadcast two SSIDs on separate VLANs: VLAN 10 for public Wi-Fi and VLAN 11 for private users\n- A NAS sits in its own DMZ segment on the firewall, separated from subscriber traffic",
+      "challenges": "- Serve many homes from one site with access that can be tracked per subscriber\n- Keep the service running when one internet provider goes down\n- Offer public Wi-Fi without exposing private users or internal storage",
+      "solutions": "- Dual-WAN firewall across two internet providers\n- PPPoE authentication with an account for every subscriber\n- Public and private SSIDs on separate VLANs\n- NAS isolated in a DMZ on the firewall",
+      "results": "",
+      "technologies": [
+        "Firewall",
+        "Dual WAN",
+        "PPPoE",
+        "VLAN",
+        "Outdoor Wi-Fi",
+        "DMZ"
+      ],
+      "thumbnail": "/uploads/projects/rt-rw-net-topology.webp",
+      "gallery": [],
+      "projectUrl": "",
+      "githubUrl": "",
+      "featured": false,
+      "status": "published",
+      "order": 5
+    },
+    {
       "id": "posdana",
       "slug": "posdana",
       "title": "PosDana: personal finance tracker",
@@ -165,7 +196,7 @@
       "githubUrl": "",
       "featured": false,
       "status": "published",
-      "order": 5
+      "order": 6
     },
     {
       "id": "lab-fortigate-ha",
@@ -189,7 +220,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 6
+      "order": 7
     },
     {
       "id": "lab-sd-wan-ipsec-bgp",
@@ -215,7 +246,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 7
+      "order": 8
     },
     {
       "id": "lab-glsb-fortiadc",
@@ -242,7 +273,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 8
+      "order": 9
     },
     {
       "id": "fortigate-hardening-talk",
@@ -265,7 +296,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 9
+      "order": 10
     },
     {
       "id": "lab-3-tier-enterprise",
@@ -292,7 +323,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 10
+      "order": 11
     },
     {
       "id": "lab-2-tier-fortiap",
@@ -317,7 +348,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 11
+      "order": 12
     },
     {
       "id": "cisco-interface-report",
@@ -341,7 +372,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 12
+      "order": 13
     },
     {
       "id": "pm-report-generator",
@@ -365,7 +396,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 13
+      "order": 14
     },
     {
       "id": "qos-pfsense-opnsense",
@@ -390,7 +421,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 14
+      "order": 15
     },
     {
       "id": "mobil-io-azure",
@@ -414,7 +445,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 15
+      "order": 16
     },
     {
       "id": "home-sweet-home-ar",
@@ -437,7 +468,7 @@
       "results": "",
       "featured": false,
       "status": "published",
-      "order": 16
+      "order": 17
     }
   ]
 }
