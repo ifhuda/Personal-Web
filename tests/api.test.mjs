@@ -119,7 +119,7 @@ test("read all content files", async () => {
   const { cookie } = await login();
   const r = await call("/api/content?file=all", { cookie });
   assert.equal(r.status, 200);
-  assert.deepEqual(Object.keys(r.json.files).sort(), ["certifications", "education", "experience", "profile", "projects", "settings", "skills"]);
+  assert.deepEqual(Object.keys(r.json.files).sort(), ["certifications", "clients", "education", "experience", "profile", "projects", "settings", "skills"]);
   assert.ok(r.json.files.projects.sha);
 });
 

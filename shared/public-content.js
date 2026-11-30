@@ -3,7 +3,7 @@
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 
 export function toPublicContent(raw, { buildTime = new Date().toISOString(), includeDrafts = false } = {}) {
-  const { profile, projects, experience, skills, certifications, education, settings } = raw;
+  const { profile, projects, experience, clients, skills, certifications, education, settings } = raw;
   const activeCv = settings.cv.files.find((f) => f.id === settings.cv.active) || null;
   const items = projects.items.filter((p) => includeDrafts || p.status === "published").sort(byOrder);
   const usedCats = new Set(items.map((p) => p.category));
@@ -14,6 +14,7 @@ export function toPublicContent(raw, { buildTime = new Date().toISOString(), inc
       items,
     },
     experience: [...experience.items].sort(byOrder),
+    clients: [...(clients?.items || [])].sort(byOrder),
     skills: {
       categories: [...skills.categories].sort(byOrder),
       items: [...skills.items].sort(byOrder),

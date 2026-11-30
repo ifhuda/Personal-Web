@@ -1,55 +1,59 @@
 {
   "items": [
     {
-      "id": "bnsp-cna",
-      "name": "Certified Network Administrator (CNA)",
-      "issuer": "BNSP — LSP Informatika",
+      "id": "fortinet-fcss-network-security",
+      "name": "Fortinet Certified Solution Specialist — Network Security",
+      "issuer": "Fortinet",
       "type": "certification",
-      "issueDate": "2023-08",
-      "expiryDate": "2026-08",
-      "credentialId": "61100 2522 24500 2023",
-      "image": "/uploads/certificates/bnsp-network-administrator.webp",
-      "verifyUrl": "",
-      "description": "National competency certificate covering network topology and security design, inter-AS routing, network security monitoring, attack mitigation, fault repair, performance optimisation and configuration backup/restore.",
+      "issueDate": "2025-06",
+      "expiryDate": "2027-06",
+      "credentialId": "0797224420AS",
+      "image": "/uploads/certificates/fortinet-fcss-network-security.webp",
+      "verifyUrl": "https://training.fortinet.com/admin/tool/certificate/index.php",
+      "description": "Designing, administering and troubleshooting Fortinet network security solutions.",
+      "featured": true,
       "order": 1
     },
     {
-      "id": "idn-network-basic",
-      "name": "Jaringan Komputer Dasar",
-      "issuer": "ID-Networkers (IDN.ID)",
-      "type": "training",
-      "issueDate": "2023-09",
-      "expiryDate": "2026-09",
-      "credentialId": "IDN-1693884836-180-20921",
-      "image": "/uploads/certificates/idn-network-basic.webp",
-      "verifyUrl": "https://lms.idn.id/cert-verification",
-      "description": "Networking fundamentals: network types, the OSI model, hardware, protocols and IP addressing.",
+      "id": "fortinet-fcp-network-security",
+      "name": "Fortinet Certified Professional — Network Security",
+      "issuer": "Fortinet",
+      "type": "certification",
+      "issueDate": "2025-06",
+      "expiryDate": "2027-06",
+      "credentialId": "2667134652AS",
+      "image": "/uploads/certificates/fortinet-fcp-network-security.webp",
+      "verifyUrl": "https://training.fortinet.com/admin/tool/certificate/index.php",
+      "description": "Deploying, administering and troubleshooting FortiGate and related Fortinet network security products.",
+      "featured": true,
       "order": 2
     },
     {
-      "id": "idn-cisco-basic",
-      "name": "Cisco Dasar",
-      "issuer": "ID-Networkers (IDN.ID)",
-      "type": "training",
-      "issueDate": "2023-09",
-      "expiryDate": "2026-09",
-      "credentialId": "IDN-1694684118-184-20921",
-      "image": "/uploads/certificates/idn-cisco-basic.webp",
-      "verifyUrl": "https://lms.idn.id/cert-verification",
-      "description": "Cisco fundamentals: device configuration, subnetting and basic troubleshooting.",
+      "id": "fortinet-fca-cybersecurity",
+      "name": "Fortinet Certified Associate — Cybersecurity",
+      "issuer": "Fortinet",
+      "type": "certification",
+      "issueDate": "2025-05",
+      "expiryDate": "2027-06",
+      "credentialId": "9926592665AS",
+      "image": "/uploads/certificates/fortinet-fca-cybersecurity.webp",
+      "verifyUrl": "https://training.fortinet.com/admin/tool/certificate/index.php",
+      "description": "FortiGate operation and core network security skills.",
+      "featured": true,
       "order": 3
     },
     {
-      "id": "idn-mikrotik-basic",
-      "name": "Mikrotik Dasar",
-      "issuer": "ID-Networkers (IDN.ID)",
-      "type": "training",
-      "issueDate": "2023-09",
-      "expiryDate": "2026-09",
-      "credentialId": "IDN-1694671887-182-20921",
-      "image": "/uploads/certificates/idn-mikrotik-basic.webp",
-      "verifyUrl": "https://lms.idn.id/cert-verification",
-      "description": "MikroTik RouterOS fundamentals for network management.",
+      "id": "fortinet-fcf-cybersecurity",
+      "name": "Fortinet Certified Fundamentals — Cybersecurity",
+      "issuer": "Fortinet",
+      "type": "certification",
+      "issueDate": "2025-06",
+      "expiryDate": "2027-06",
+      "credentialId": "4610554124AS",
+      "image": "/uploads/certificates/fortinet-fcf-cybersecurity.webp",
+      "verifyUrl": "https://training.fortinet.com/admin/tool/certificate/index.php",
+      "description": "Foundational cybersecurity knowledge and the current threat landscape.",
+      "featured": true,
       "order": 4
     },
     {
@@ -63,7 +67,8 @@
       "image": "/uploads/certificates/azure-ai-fundamentals.webp",
       "verifyUrl": "https://verify.certiport.com",
       "description": "Core AI and machine-learning concepts and the related Azure services.",
-      "order": 5
+      "order": 5,
+      "featured": false
     },
     {
       "id": "ms-power-platform-fundamentals",
@@ -76,7 +81,8 @@
       "image": "/uploads/certificates/power-platform-fundamentals.webp",
       "verifyUrl": "https://verify.certiport.com",
       "description": "Power Apps, Power Automate, Power BI and Power Virtual Agents fundamentals.",
-      "order": 6
+      "order": 6,
+      "featured": false
     },
     {
       "id": "ms-azure-data-fundamentals",
@@ -89,7 +95,8 @@
       "image": "/uploads/certificates/azure-data-fundamentals.webp",
       "verifyUrl": "https://verify.certiport.com",
       "description": "Core data concepts and data services on Azure.",
-      "order": 7
+      "order": 7,
+      "featured": false
     },
     {
       "id": "aws-restart",
@@ -102,7 +109,8 @@
       "image": "/uploads/certificates/aws-restart-batch-7.webp",
       "verifyUrl": "",
       "description": "Cloud fundamentals programme on AWS.",
-      "order": 8
+      "order": 8,
+      "featured": false
     },
     {
       "id": "kampus-merdeka-intelligence-cloud",
@@ -115,7 +123,8 @@
       "image": "/uploads/certificates/kampus-merdeka-intelligence-cloud.webp",
       "verifyUrl": "",
       "description": "Independent study programme on Azure cloud fundamentals.",
-      "order": 9
+      "order": 9,
+      "featured": false
     },
     {
       "id": "pkm-kc-2022",
@@ -128,7 +137,8 @@
       "image": "/uploads/certificates/pkm-kc-2022.webp",
       "verifyUrl": "",
       "description": "Student creativity programme proposal (Home Sweet Home AR app) selected for funding.",
-      "order": 10
+      "order": 10,
+      "featured": false
     }
   ]
 }

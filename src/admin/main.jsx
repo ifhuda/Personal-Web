@@ -12,7 +12,7 @@ import CvPage from "./pages/CvPage.jsx";
 import MediaPage from "./pages/MediaPage.jsx";
 import { ProfilePage, SettingsPage } from "./pages/ProfileSettings.jsx";
 import CategoryManager from "./CategoryManager.jsx";
-import { projectsConfig, experienceConfig, certificationsConfig, educationConfig, skillsConfig } from "./collections.jsx";
+import { projectsConfig, experienceConfig, clientsConfig, certificationsConfig, educationConfig, skillsConfig } from "./collections.jsx";
 
 // Admin pages are client-only; authentication is enforced by every /api endpoint,
 // not by hiding this UI (it contains no secrets and no content until signed in).
@@ -47,6 +47,7 @@ const router = createBrowserRouter(
             { path: "profile", element: <ProfilePage /> },
             { path: "projects", element: <Collection key="projects" config={projectsConfig} extra={<CategoryManager fileKey="projects" itemNoun="project" />} /> },
             { path: "experience", element: <Collection key="experience" config={experienceConfig} /> },
+            { path: "clients", element: <Collection key="clients" config={clientsConfig} /> },
             { path: "skills", element: <Collection key="skills" config={skillsConfig} extra={<CategoryManager fileKey="skills" itemNoun="skill" withIcon />} /> },
             { path: "certifications", element: <Collection key="certifications" config={certificationsConfig} /> },
             { path: "education", element: <Collection key="education" config={educationConfig} /> },

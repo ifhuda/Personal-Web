@@ -34,12 +34,16 @@ Nama, title, foto, headline, introduction, about, availability (hijau/kuning/abu
 - Hapus project meminta konfirmasi. Gambarnya tetap di Media library; hapus di sana jika tidak dipakai lagi.
 - Mengganti slug memutus link lama yang sudah dibagikan — hindari setelah dipublikasikan.
 
+## Client work
+
+Daftar proyek klien (nama klien, pekerjaan, jenis pekerjaan, teknologi). Tampil di beranda dan di halaman resume. Cantumkan hanya klien yang boleh disebut secara publik.
+
 ## Experience, Certifications, Education, Skills
 
 Pola sama dengan Projects (tabel, search, filter, tambah/edit di modal, hapus dengan konfirmasi, urutan).
 
 - Experience: kosongkan *End* untuk posisi yang masih berjalan (tampil "Present"). Responsibilities & achievements: satu per baris.
-- Certifications: tipe Certification / Training / Achievement. Isi *Expiry date* bila ada — website otomatis menandai **Expired**. Sertifikat bisa berupa gambar atau PDF.
+- Certifications: tipe Certification / Training / Achievement. Centang **Highlight** agar tampil sebagai kartu besar dengan gambar sertifikat; yang lain tampil di daftar ringkas. Isi *Expiry date* bila ada — website otomatis menandai **Expired**. Sertifikat bisa berupa gambar atau PDF.
 - Skills: level 1–4 (Familiar → Advanced) ditampilkan sebagai bar sinyal. Kategori skill punya ikon.
 
 ## CV

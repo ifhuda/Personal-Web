@@ -22,7 +22,7 @@ export function SocialIcon({ platform, ...props }) {
 /** Section with a heading rail on the left (desktop) and content on the right. */
 export function Section({ id, title, intro, children, className = "" }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`page py-16 sm:py-24 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`page py-16 sm:py-20 ${className}`}>
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <header className="lg:col-span-3">
           <div className="lg:sticky lg:top-24">

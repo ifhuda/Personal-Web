@@ -199,10 +199,24 @@ export const certificationItemSchema = z.object({
   image: asset,
   verifyUrl: url,
   description: text(1500),
+  featured: z.boolean().default(false),
   order,
 });
 export const certificationsSchema = z
   .object({ items: list(certificationItemSchema, 200) })
+  .superRefine((v, ctx) => uniqueBy(v.items, "id", ctx, "id", ["items"]));
+
+/* ---------- client work ---------- */
+export const clientItemSchema = z.object({
+  id,
+  client: required(140, "Client"),
+  work: required(400, "What you did"),
+  type: text(60),
+  technologies: list(text(50), 20),
+  order,
+});
+export const clientsSchema = z
+  .object({ items: list(clientItemSchema, 200) })
   .superRefine((v, ctx) => uniqueBy(v.items, "id", ctx, "id", ["items"]));
 
 /* ---------- education ---------- */
@@ -236,6 +250,7 @@ export const settingsSchema = z
       about: z.boolean(),
       skills: z.boolean(),
       experience: z.boolean(),
+      clients: z.boolean().default(true),
       projects: z.boolean(),
       certifications: z.boolean(),
       education: z.boolean(),
@@ -268,6 +283,7 @@ export const CONTENT_FILES = {
   profile: { path: "data/profile.json", schema: profileSchema, label: "Profile" },
   projects: { path: "data/projects.json", schema: projectsSchema, label: "Projects" },
   experience: { path: "data/experience.json", schema: experienceSchema, label: "Experience" },
+  clients: { path: "data/clients.json", schema: clientsSchema, label: "Client work" },
   skills: { path: "data/skills.json", schema: skillsSchema, label: "Skills" },
   certifications: { path: "data/certifications.json", schema: certificationsSchema, label: "Certifications" },
   education: { path: "data/education.json", schema: educationSchema, label: "Education" },

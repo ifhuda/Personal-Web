@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import {
-  Award, Briefcase, ExternalLink, FileText, FolderKanban, GraduationCap, Image, LayoutDashboard, LogOut, Menu, Settings, User, Wrench, X,
+  Award, Briefcase, Building2, ExternalLink, FileText, FolderKanban, GraduationCap, Image, LayoutDashboard, LogOut, Menu, Settings, User, Wrench, X,
 } from "lucide-react";
 import { useAdmin } from "./store.jsx";
 import { Button, Spinner } from "./ui.jsx";
@@ -11,6 +11,7 @@ export const NAV = [
   { to: "/profile", label: "Profile", icon: User },
   { to: "/projects", label: "Projects", icon: FolderKanban },
   { to: "/experience", label: "Experience", icon: Briefcase },
+  { to: "/clients", label: "Client work", icon: Building2 },
   { to: "/skills", label: "Skills", icon: Wrench },
   { to: "/certifications", label: "Certifications", icon: Award },
   { to: "/education", label: "Education", icon: GraduationCap },

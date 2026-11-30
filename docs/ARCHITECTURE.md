@@ -43,14 +43,15 @@
 | `data/profile.json` | nama, title, headline, intro, about, foto, availability, focus, strengths, contact, socials |
 | `data/projects.json` | `categories[]`, `items[]` (slug, status draft/published, featured, order, galeri, challenge/solution/result) |
 | `data/experience.json` | `items[]` (startDate/endDate `YYYY-MM`, endDate kosong = sekarang) |
+| `data/clients.json` | `items[]` proyek klien (client, work, type, technologies) |
 | `data/skills.json` | `categories[]` (ikon, order), `items[]` (level 1–4) |
-| `data/certifications.json` | `items[]` (type certification/training/achievement, expiry, credentialId, verifyUrl) |
+| `data/certifications.json` | `items[]` (type certification/training/achievement, expiry, credentialId, verifyUrl, featured) |
 | `data/education.json` | `items[]` |
 | `data/settings.json` | SEO, tema, section on/off, footer, daftar CV + CV aktif |
 
 ## 4. Alur penyimpanan & konflik
 
-1. Admin membuka dashboard → `GET /api/content?file=all` membaca 7 file dari GitHub beserta SHA-nya.
+1. Admin membuka dashboard → `GET /api/content?file=all` membaca 8 file dari GitHub beserta SHA-nya.
 2. Simpan → `PUT /api/content { file, data, sha }`.
 3. Server: verifikasi session + CSRF + origin → validasi zod → baca SHA terbaru → jika berbeda dari yang dikirim → **409** + versi terbaru.
 4. Di browser, setiap aksi dinyatakan sebagai fungsi perubahan (mis. "ganti item X"). Pada 409, jika item yang sama **tidak** diubah pihak lain, perubahan diterapkan ulang di atas versi terbaru dan disimpan otomatis. Jika item yang sama berubah, pengguna diminta meninjau — tidak ada yang tertimpa diam-diam.
@@ -67,7 +68,7 @@
 | Brute force | 5/15 menit per IP, 30/jam global, scrypt per percobaan; Upstash untuk penghitung bersama |
 | Enumerasi username | Respons & waktu identik untuk username/password salah (scrypt tetap dijalankan) |
 | Sesi kedaluwarsa / dipalsukan | HMAC-SHA256 + `exp`; diuji di `tests/api.test.mjs` |
-| Path traversal / tulis file sembarang | Allow-list: hanya 7 path `data/*.json` dan `public/uploads/<jenis>/<nama aman>`; `..`, `\`, `//` ditolak; diuji |
+| Path traversal / tulis file sembarang | Allow-list: hanya 8 path `data/*.json` dan `public/uploads/<jenis>/<nama aman>`; `..`, `\`, `//` ditolak; diuji |
 | Upload berbahaya | Allow-list ekstensi per jenis, cek magic bytes, SVG/HTML ditolak, maks 3 MB, preview media disajikan dengan CSP `sandbox` |
 | Link `javascript:` | Semua URL wajib `http(s)://` (zod) |
 | Clickjacking | `X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'` |
@@ -88,3 +89,9 @@
 - Tanggal & credential ID sertifikat dibaca ulang dari gambar sertifikat.
 - Deskripsi project diterjemahkan ke bahasa Inggris agar satu bahasa dengan seluruh situs.
 - `/assets/pdf/resume.pdf` (link lama) di-redirect ke `/cv.pdf`.
+
+### Pembaruan November 2026
+- Konten disesuaikan dengan CV November 2026: posisi di PT Raksha Nawasena Arutala, freelance 2023–2025, 9 proyek klien (koleksi baru `clients`), pendidikan S1 saja.
+- Sertifikasi Fortinet FCSS, FCP, FCA dan FCF (berlaku s.d. Juni 2027) ditambahkan sebagai sertifikasi utama (`featured`). BNSP CNA dan tiga sertifikat ID-Networkers yang sudah kedaluwarsa dihapus; versi lamanya tetap ada di riwayat git.
+- Proyek "SD-WAN over IPsec" diperkaya dari deck dokumentasi (requirement, solusi, galeri slide, tautan PDF).
+- Kode beranda dipecah per section di `src/site/sections/`; urutan dan visibilitas diatur di `pages/Home.jsx` + Website settings.

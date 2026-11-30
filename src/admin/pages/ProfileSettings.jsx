@@ -101,9 +101,18 @@ const SETTINGS_FIELDS = [
   },
   { name: "theme.accent", label: "Accent colour", type: "select", options: Object.keys(ACCENTS).map((a) => ({ value: a, label: a[0].toUpperCase() + a.slice(1) })) },
   { type: "heading", label: "Home page sections" },
-  ...["about", "skills", "experience", "projects", "certifications", "education", "contact"].map((s) => ({
+  ...[
+    ["about", "About"],
+    ["experience", "Experience"],
+    ["clients", "Client work"],
+    ["projects", "Projects"],
+    ["certifications", "Certifications"],
+    ["skills", "Skills"],
+    ["education", "Education"],
+    ["contact", "Contact"],
+  ].map(([s, label]) => ({
     name: `sections.${s}`,
-    label: s[0].toUpperCase() + s.slice(1),
+    label,
     type: "checkbox",
     checkboxLabel: "Show this section",
   })),

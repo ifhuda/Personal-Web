@@ -1,13 +1,15 @@
 {
   "siteTitle": "Ahmad Saiful Huda — Network Security Engineer",
-  "siteDescription": "Portfolio of Ahmad Saiful Huda, a Jakarta-based network security engineer working with FortiGate, SD-WAN, IPsec and enterprise switching.",
+  "siteDescription": "Portfolio of Ahmad Saiful Huda, a Fortinet-certified (FCSS) network security engineer in Jakarta working on firewalls, WAF, SD-WAN and network migrations.",
   "siteUrl": "https://porto.gaptech.cloud",
   "keywords": [
     "network security engineer",
     "FortiGate",
+    "FCSS Network Security",
     "SD-WAN",
-    "network engineer Jakarta",
-    "Fortinet"
+    "firewall migration",
+    "WAF",
+    "network engineer Jakarta"
   ],
   "ogImage": "/og-image.png",
   "favicon": "/favicon.svg",
@@ -19,6 +21,7 @@
     "about": true,
     "skills": true,
     "experience": true,
+    "clients": true,
     "projects": true,
     "certifications": true,
     "education": true,
@@ -29,8 +32,14 @@
     "showLastUpdated": true
   },
   "cv": {
-    "active": "cv-2024-08",
+    "active": "cv-2026-11",
     "files": [
+      {
+        "id": "cv-2026-11",
+        "label": "CV — November 2026",
+        "path": "/uploads/cv/cv-ahmad-saiful-huda-2026-11.pdf",
+        "uploadedAt": "2026-11-30"
+      },
       {
         "id": "cv-2024-08",
         "label": "CV — August 2024",
