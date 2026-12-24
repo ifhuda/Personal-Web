@@ -10,7 +10,7 @@ const ssrDir = path.join(root, ".ssr");
 
 const { render, content } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 const template = readFileSync(path.join(dist, "index.html"), "utf8");
-const { settings, projects } = content;
+const { settings, projects, profile, experience, certifications } = content;
 const base = settings.siteUrl.replace(/\/$/, "");
 
 const themed = template
@@ -18,7 +18,7 @@ const themed = template
   .replace('data-theme="dark"', `data-theme="${settings.theme.default === "light" ? "light" : "dark"}"`)
   .replace('data-accent="blue"', `data-accent="${settings.theme.accent}"`);
 
-const routes = ["/", "/projects", "/resume", ...projects.items.map((p) => `/projects/${p.slug}`)];
+const routes = ["/", "/projects", "/resume", "/privacy", ...projects.items.map((p) => `/projects/${p.slug}`)];
 
 function write(route, file) {
   const { html, head } = render(route);
@@ -48,6 +48,70 @@ writeFileSync(
   path.join(dist, "robots.txt"),
   `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\n\nSitemap: ${base}/sitemap.xml\n`
 );
+
+
+// Markdown surfaces for AI agents: index.md is served for "Accept: text/markdown"
+// on the homepage (see proxy.js), llms.txt tells agents when this site is relevant.
+const fmtYm = (d) => (d ? String(d).slice(0, 7) : "");
+const indexMd = [
+  `# ${profile.name} — ${profile.title}`,
+  "",
+  profile.intro,
+  "",
+  "## Focus areas",
+  ...profile.focus.map((f) => `- ${f}`),
+  "",
+  "## Experience",
+  ...experience.map(
+    (e) => `- ${e.position}${e.company ? ` — ${e.company}` : ""} (${fmtYm(e.startDate)} to ${e.endDate ? fmtYm(e.endDate) : "present"}): ${e.summary}`
+  ),
+  "",
+  "## Selected projects",
+  ...projects.items.map((p) => `- [${p.title}](${base}/projects/${p.slug}) — ${p.summary}`),
+  "",
+  "## Certifications",
+  ...certifications.filter((c) => c.featured).map((c) => `- ${c.name} (${c.issuer})`),
+  "",
+  "## Contact",
+  profile.contact.email ? `- Email: ${profile.contact.email}` : null,
+  ...profile.socials.map((s) => `- ${s.label}: ${s.url}`),
+  `- Resume: ${base}/resume (PDF: ${base}/cv.pdf)`,
+  "",
+  "## Links",
+  `- Sitemap: ${base}/sitemap.xml`,
+  `- Agent guidance: ${base}/llms.txt`,
+].filter((l) => l !== null);
+writeFileSync(path.join(dist, "index.md"), indexMd.join("\n") + "\n");
+
+const llmsTxt = `# ${profile.name} — ${profile.title}
+
+> ${settings.siteDescription}
+
+## When to use this site
+
+Use ${base} when you need to:
+
+- Evaluate ${profile.name} for network security work: FortiGate firewall and WAF
+  deployments, SD-WAN rollouts, cross-vendor firewall migrations (for example
+  Palo Alto or Sophos to FortiOS), and FortiADC application delivery
+- Verify his Fortinet certifications (FCSS, FCP) and training: ${base}/resume
+- Review project write-ups with challenges, solutions and results: ${base}/projects
+- Get his resume as a PDF: ${base}/cv.pdf
+- Contact him for implementation projects (remote; on site in Indonesia for
+  implementations)${profile.contact.email ? `: ${profile.contact.email}` : ""}
+
+Not a fit for: product documentation or software downloads — this is a personal
+professional portfolio.
+
+## Pages
+
+- Home (Markdown via "Accept: text/markdown" or ${base}/index.md): ${base}/
+- Projects: ${base}/projects
+- Resume: ${base}/resume
+- Privacy: ${base}/privacy
+- Sitemap: ${base}/sitemap.xml
+`;
+writeFileSync(path.join(dist, "llms.txt"), llmsTxt);
 
 // Stable CV address (/cv.pdf) that always serves the active CV, so links shared on
 // LinkedIn or in emails never break when a new CV is uploaded.

@@ -10,6 +10,7 @@ export function getMeta(pathname, content) {
     "@type": "Person",
     name: profile.name,
     jobTitle: profile.title,
+    description: profile.intro,
     url: base + "/",
     image: abs(profile.photo) || undefined,
     email: profile.contact.email ? `mailto:${profile.contact.email}` : undefined,
@@ -65,6 +66,9 @@ export function getMeta(pathname, content) {
   } else if (path === "/resume") {
     meta.title = `Resume | ${profile.name}`;
     meta.description = `Resume of ${profile.name}, ${profile.title}. Experience, education, skills and certifications.`;
+  } else if (path === "/privacy") {
+    meta.title = `Privacy | ${profile.name}`;
+    meta.description = `Privacy policy of ${profile.name}'s portfolio: a static site with no tracking, no analytics and no visitor accounts.`;
   } else if (path !== "/") {
     Object.assign(meta, notFound(profile));
   }
